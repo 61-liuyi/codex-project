@@ -1,0 +1,41 @@
+{
+  "enabled": false,
+  "check_interval_minutes": 10,
+  "account_uuids": [],
+  "feishu_target_ids": [],
+  "rules": [
+    {
+      "id": "rule_fast_spend",
+      "enabled": true,
+      "name": "??????",
+      "scope": "plan",
+      "metric": "cost_current_hour",
+      "operator": ">=",
+      "threshold": 500,
+      "extra_conditions": [
+        {
+          "metric": "roi_current_hour",
+          "operator": "<",
+          "threshold": 1.2
+        }
+      ],
+      "min_cost": 0,
+      "cooldown_minutes": 60,
+      "severity": "warning"
+    },
+    {
+      "id": "rule_low_roi",
+      "enabled": true,
+      "name": "ROI ????",
+      "scope": "plan",
+      "metric": "roi_today",
+      "operator": "<",
+      "threshold": 1.0,
+      "min_cost": 100,
+      "cooldown_minutes": 60,
+      "severity": "danger"
+    }
+  ],
+  "cooldowns": [],
+  "last_checked_at": ""
+}

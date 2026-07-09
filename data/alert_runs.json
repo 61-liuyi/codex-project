@@ -1,0 +1,36 @@
+[
+  {
+    "run_id": "alert_39acd99d3b7f",
+    "type": "alert",
+    "status": "failed",
+    "rule_name": "数据拉取失败",
+    "account_uuid": "acc_93bc07830d49",
+    "object_type": "data_fetch",
+    "object_name": "js_error",
+    "metrics": {},
+    "sent_at": "2026-07-05 03:05:05",
+    "cooldown_skipped": false,
+    "error": "SELECTOR_NOT_FOUND: 未配置千川账户概览选择器，无法真实抓取账户数据"
+  },
+  {
+    "run_id": "alert_8d6cb2f11afa",
+    "type": "alert",
+    "status": "failed",
+    "rule_name": "数据拉取失败",
+    "account_uuid": "acc_93bc07830d49",
+    "object_type": "data_fetch",
+    "object_name": "js_error",
+    "metrics": {},
+    "sent_at": "2026-07-05 03:04:33",
+    "cooldown_skipped": false,
+    "error": "NEED_MANUAL_LOGIN: 暂未识别到千川登录成功页"
+  },
+  {
+    "run_id": "alert_3529dec9d735",
+    "type": "alert",
+    "status": "failed",
+    "rule_name": "配置检查失败",
+    "sent_at": "2026-07-03 07:40:43",
+    "error": "FEISHU_TARGET_REQUIRED: 未配置可用飞书预警接收目标"
+  }
+]

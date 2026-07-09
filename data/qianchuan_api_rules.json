@@ -1,0 +1,81 @@
+{
+  "account_info": {
+    "url_keywords": [
+      "qianchuan",
+      "jinritemai",
+      "advertiser",
+      "account",
+      "user",
+      "shop",
+      "profile"
+    ],
+    "field_paths": {
+      "account_name": [],
+      "advertiser_id": [],
+      "aavid": [],
+      "shop_name": []
+    }
+  },
+  "plan_list": {
+    "url_keywords": [
+      "plan",
+      "campaign",
+      "ad"
+    ],
+    "list_paths": [],
+    "field_paths": {
+      "plan_id": [],
+      "plan_name": [],
+      "status": [],
+      "cost": [],
+      "roi": []
+    }
+  },
+  "product_links": {
+    "url_keywords": [
+      "product",
+      "goods",
+      "link"
+    ],
+    "list_paths": [],
+    "field_paths": {
+      "product_id": [],
+      "product_name": [],
+      "product_url": []
+    }
+  },
+  "material_upload": {
+    "url_keywords": [
+      "material",
+      "creative",
+      "video",
+      "upload"
+    ],
+    "success_markers": []
+  },
+  "material_add_to_plan": {
+    "method": "POST",
+    "endpoint": "/ad/api/pmc/v1/uni-promotion/material/add-uni-prom-materials",
+    "url_keywords": [
+      "add-uni-prom-materials",
+      "uni-promotion",
+      "material"
+    ],
+    "request_fields": {
+      "plan_id": "aggregateAID",
+      "product_id": "createMultiProductsCreative[].productId",
+      "creative_info": "createMultiProductsCreative[].createCreativeInfo",
+      "video_materials": "createMultiProductsCreative[].createCreativeInfo.proceduralCreative.videoMaterial[]",
+      "material_id": "videoMaterial[].materialID",
+      "video_id": "videoMaterial[].videoId",
+      "cover_image": "videoMaterial[].coverImage",
+      "image_mode": "videoMaterial[].imageMode",
+      "tea_params": "videoMaterial[].teaParams"
+    },
+    "response_success": {
+      "status_code": 0,
+      "message": "success"
+    },
+    "verified_from_trace": "logs/qianchuan_upload_traces/acc_93bc07830d49_add_platform_video_20260708_230825.json"
+  }
+}

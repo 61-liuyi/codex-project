@@ -1,0 +1,49 @@
+{
+  "enabled": true,
+  "report_time": "09:30",
+  "timezone": "Asia/Shanghai",
+  "account_uuids": [
+    "acc_93bc07830d49"
+  ],
+  "feishu_target_ids": [],
+  "sections": {
+    "account_yesterday": true,
+    "account_7d": true,
+    "account_30d": true,
+    "plan_detail": true,
+    "material_top": true,
+    "warnings": true
+  },
+  "fields": {
+    "account": [
+      "cost",
+      "roi",
+      "gmv",
+      "orders",
+      "clicks",
+      "ctr",
+      "cvr"
+    ],
+    "plan": [
+      "plan_name",
+      "delivery_mode",
+      "cost",
+      "roi",
+      "gmv",
+      "status"
+    ],
+    "material": [
+      "material_name",
+      "cost",
+      "roi",
+      "plan_name",
+      "editor",
+      "operator",
+      "mix_id"
+    ]
+  },
+  "plan_detail_limit": 50,
+  "material_top_limit": 20,
+  "send_empty_report": false,
+  "last_sent_date": ""
+}

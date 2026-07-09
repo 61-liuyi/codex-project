@@ -1,0 +1,104 @@
+[
+  {
+    "run_id": "report_345da8671659",
+    "type": "report",
+    "status": "failed",
+    "started_at": "2026-07-05 03:05:21",
+    "finished_at": "2026-07-05 03:05:21",
+    "account_uuids": [
+      "acc_93bc07830d49"
+    ],
+    "feishu_target_ids": [
+      "target_1783191681400"
+    ],
+    "message": "【智贸千川控制台｜千川日报】2026-07-05\n\n账号：js_error（acc_93bc07830d49）\n- 失败：None None\n- 失败：SELECTOR_NOT_FOUND 未配置千川账户概览选择器，无法真实抓取账户数据\n- 失败：SELECTOR_NOT_FOUND 未配置千川账户概览选择器，无法真实抓取账户数据\n- 失败：SELECTOR_NOT_FOUND 未配置千川账户概览选择器，无法真实抓取账户数据\n- 失败：SELECTOR_NOT_FOUND 未配置千川计划列表行选择器，无法真实拉取计划列表\n- 失败：SELECTOR_NOT_FOUND 未配置千川素材列表选择器，无法真实抓取素材排行\n",
+    "account_results": [
+      {
+        "account": {
+          "uuid": "acc_93bc07830d49",
+          "name": "js_error",
+          "platform": "qianchuan",
+          "profile_dir": "E:\\zhimao_qianchuan_console\\data\\browser_profiles\\acc_93bc07830d49",
+          "login_url": "https://qianchuan.jinritemai.com/",
+          "status": "logged_in",
+          "adapter_status": "ok",
+          "qianchuan": {
+            "account_name": "",
+            "advertiser_id": "1865343957104652",
+            "aavid": "1865343957104652",
+            "shop_name": "SPRINT好物馆",
+            "total_cost": "26",
+            "net_roi": "1",
+            "net_gmv": "45",
+            "net_orders": "1",
+            "account_balance": "6,635",
+            "source": "qianchuan_home",
+            "page_url": "https://qianchuan.jinritemai.com/home?aavid=1865343957104652&from_qc_login=1",
+            "page_title": "巨量千川",
+            "last_fetch_at": "2026-07-05 03:05:19"
+          },
+          "created_at": "2026-07-04 09:54:46",
+          "updated_at": "2026-07-05 03:05:19",
+          "last_login_check_at": "2026-07-05 03:05:19",
+          "last_error": ""
+        },
+        "ok": false,
+        "summary_yesterday": {
+          "ok": false,
+          "error": "SELECTOR_NOT_FOUND",
+          "message": "未配置千川账户概览选择器，无法真实抓取账户数据",
+          "data": {
+            "selector_key": "account.account_menu_selectors"
+          }
+        },
+        "summary_7d": {
+          "ok": false,
+          "error": "SELECTOR_NOT_FOUND",
+          "message": "未配置千川账户概览选择器，无法真实抓取账户数据",
+          "data": {
+            "selector_key": "account.account_menu_selectors"
+          }
+        },
+        "summary_30d": {
+          "ok": false,
+          "error": "SELECTOR_NOT_FOUND",
+          "message": "未配置千川账户概览选择器，无法真实抓取账户数据",
+          "data": {
+            "selector_key": "account.account_menu_selectors"
+          }
+        },
+        "plans": {
+          "ok": false,
+          "error": "SELECTOR_NOT_FOUND",
+          "message": "未配置千川计划列表行选择器，无法真实拉取计划列表",
+          "data": {
+            "selector_key": "plans.plan_row"
+          }
+        },
+        "materials": {
+          "ok": false,
+          "error": "SELECTOR_NOT_FOUND",
+          "message": "未配置千川素材列表选择器，无法真实抓取素材排行",
+          "data": {
+            "selector_key": "materials.material_row"
+          }
+        }
+      }
+    ],
+    "error": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "run_id": "report_533120d7482b",
+    "type": "report",
+    "status": "failed",
+    "started_at": "2026-07-03 07:40:43",
+    "finished_at": "2026-07-03 07:40:43",
+    "account_uuids": [
+      "acc_b38a4baaf6b8"
+    ],
+    "feishu_target_ids": [],
+    "message": "",
+    "account_results": [],
+    "error": "未配置可用飞书日报接收目标"
+  }
+]

@@ -1,0 +1,947 @@
+任务：为“智贸千川控制台”完整开发飞书机器人配置与消息能力。
+
+项目目录：
+
+zhimao_qianchuan_console/
+
+软件名称：
+
+智贸千川控制台
+
+目标：
+
+让小白用户也能在前端完成飞书机器人配置，并且系统真正具备：
+
+1. 长连接接收飞书事件。
+2. 机器人收到用户消息后，用事件里的 message_id 调用 message/reply 回复这条消息。
+3. 机器人主动给飞书群、用户、邮箱用户等发送新消息，即 message/create。
+4. 日报、预警、素材通知、系统通知可以主动发到飞书。
+5. 用户在飞书里发送“状态 / 日报 / 预警 / 素材状态 / 启动调度 / 停止调度 / 帮助”，机器人能收到并回复。
+6. 前端飞书配置页面要适合小白使用，有步骤引导、检查项、测试按钮、错误提示。
+
+==================================================
+一、必须区分三种飞书能力
+==================================================
+
+请在代码和前端文案中明确区分：
+
+1. 长连接接收事件
+
+作用：
+
+飞书把用户发给机器人的消息，通过长连接推送给本地程序。
+
+用于：
+
+- 接收用户发来的“状态”
+- 接收用户发来的“日报”
+- 接收用户发来的“帮助”
+- 接收群聊里 @机器人 的消息
+
+订阅事件：
+
+im.message.receive_v1
+
+2. message/reply 回复消息
+
+作用：
+
+机器人收到用户消息事件后，用事件里的 message_id 回复这条消息。
+
+适用场景：
+
+- 用户发“状态”，机器人回复状态。
+- 用户发“日报”，机器人执行后回复结果。
+- 用户发“帮助”，机器人回复指令说明。
+
+注意：
+
+message/reply 必须有 message_id。
+没有 message_id 不能调用。
+它不是主动通知接口。
+
+3. message/create 主动发送新消息
+
+作用：
+
+机器人主动向某个接收对象发送一条新消息。
+
+适用场景：
+
+- 每日千川日报
+- ROI 异常预警
+- 素材不过审通知
+- 上传失败通知
+- 调度器异常通知
+- 系统主动通知运营群
+
+注意：
+
+message/create 不需要 message_id。
+它需要 receive_id_type 和 receive_id。
+
+==================================================
+二、飞书配置页面：做成小白向导
+==================================================
+
+前端新增或重做页面：
+
+飞书配置
+
+页面分成 6 个步骤卡片。
+
+--------------------------------------------------
+步骤 1：填写应用基础信息
+--------------------------------------------------
+
+卡片标题：
+
+1. 飞书应用信息
+
+字段：
+
+- App ID
+- App Secret
+- Encrypt Key
+- Verification Token
+- 机器人名称，默认：智贸千川控制台
+
+说明文字：
+
+这些信息来自飞书开放平台应用后台。App ID 通常以 cli_ 开头。App Secret、Encrypt Key、Verification Token 属于敏感信息，系统会本地保存并脱敏显示。
+
+配置保存到：
+
+data/feishu_config.json
+
+结构：
+
+{
+  "app": {
+    "app_id": "",
+    "app_secret": "",
+    "encrypt_key": "",
+    "verification_token": "",
+    "bot_name": "智贸千川控制台"
+  }
+}
+
+要求：
+
+1. App Secret、Encrypt Key、Verification Token 输入框支持显示/隐藏。
+2. 保存后默认脱敏显示。
+3. 日志里永远不能明文输出这些敏感信息。
+4. 前端提供“保存应用信息”按钮。
+5. 保存成功后右侧系统日志写入 OK。
+
+--------------------------------------------------
+步骤 2：权限与事件订阅检查
+--------------------------------------------------
+
+卡片标题：
+
+2. 权限与事件订阅检查
+
+小白提示：
+
+请在飞书开放平台后台完成以下配置：
+
+A. 添加机器人能力。
+B. 开通消息发送相关权限。
+C. 开通接收消息事件权限。
+D. 事件订阅方式选择：使用长连接接收事件。
+E. 订阅事件：im.message.receive_v1。
+F. 发布/启用应用，确保机器人能被添加到群聊或被用户私聊。
+
+前端做成 checklist：
+
+- 已添加机器人能力
+- 已开通发送消息权限
+- 已开通接收消息事件权限
+- 已选择“使用长连接接收事件”
+- 已订阅 im.message.receive_v1
+- 已将机器人加入测试群
+- 已保存 App ID 和 App Secret
+
+这些 checkbox 是给小白用户记录配置进度，不一定需要自动检测，但要保存状态。
+
+保存结构：
+
+{
+  "setup_checklist": {
+    "bot_enabled": false,
+    "message_send_permission_enabled": false,
+    "message_receive_event_enabled": false,
+    "long_connection_selected": false,
+    "message_receive_event_subscribed": false,
+    "bot_added_to_group": false,
+    "app_info_saved": false
+  }
+}
+
+--------------------------------------------------
+步骤 3：长连接事件接收
+--------------------------------------------------
+
+卡片标题：
+
+3. 长连接事件接收
+
+显示：
+
+- 接收方式：长连接
+- 订阅事件：im.message.receive_v1
+- 连接状态：未启动 / 连接中 / 已连接 / 异常 / 已停止
+- 最后连接时间
+- 最后收到事件时间
+- 重连次数
+- 最近错误
+
+按钮：
+
+- 启动长连接
+- 停止长连接
+- 查看最近事件
+- 清空事件记录
+
+新增 Eel 接口：
+
+@eel.expose
+def py_start_feishu_event_client():
+    pass
+
+@eel.expose
+def py_stop_feishu_event_client():
+    pass
+
+@eel.expose
+def py_get_feishu_event_status():
+    pass
+
+@eel.expose
+def py_get_feishu_event_runs(limit=100):
+    pass
+
+@eel.expose
+def py_clear_feishu_event_runs():
+    pass
+
+要求：
+
+1. 使用 lark-oapi 官方 SDK。
+2. 长连接运行在后台线程，不能阻塞 Eel UI。
+3. 支持自动重连。
+4. 连接异常写入 logs/app.log 和右侧系统日志。
+5. 收到每个事件都写入 data/feishu_event_runs.json。
+
+事件状态结构：
+
+{
+  "enabled": true,
+  "mode": "long_connection",
+  "status": "stopped",
+  "connected": false,
+  "last_connected_at": "",
+  "last_event_at": "",
+  "last_error": "",
+  "reconnect_count": 0
+}
+
+--------------------------------------------------
+步骤 4：主动消息目标配置 message/create
+--------------------------------------------------
+
+卡片标题：
+
+4. 主动消息目标
+
+说明：
+
+这里配置系统主动发送消息的目标，例如日报发送到运营群、预警发送到负责人、素材不过审通知剪辑。
+
+支持 receive_id_type：
+
+- chat_id：发送到群
+- open_id：发送给用户
+- user_id：发送给用户
+- email：通过邮箱识别用户
+
+前端字段：
+
+- 目标名称
+- receive_id_type
+- receive_id
+- 用途：
+  - 日报
+  - 预警
+  - 素材通知
+  - 系统通知
+- 是否启用
+
+配置结构：
+
+{
+  "message_targets": [
+    {
+      "id": "target_xxx",
+      "name": "运营群",
+      "receive_id_type": "chat_id",
+      "receive_id": "",
+      "usage": ["report", "alert", "material", "system"],
+      "enabled": true,
+      "created_at": "",
+      "updated_at": ""
+    }
+  ],
+  "default_report_target_ids": [],
+  "default_alert_target_ids": [],
+  "default_material_target_ids": [],
+  "default_system_target_ids": []
+}
+
+按钮：
+
+- 添加目标
+- 保存目标
+- 删除目标
+- 发送测试消息
+
+新增接口：
+
+@eel.expose
+def py_send_feishu_message_test(payload):
+    pass
+
+payload 示例：
+
+{
+  "receive_id_type": "chat_id",
+  "receive_id": "oc_xxx",
+  "msg_type": "text",
+  "content": "【智贸千川控制台｜测试】主动消息发送成功"
+}
+
+要求：
+
+1. 这里调用 message/create。
+2. 不需要 message_id。
+3. 发送成功写入 data/feishu_message_log.json。
+4. 发送失败显示飞书返回错误。
+5. 右侧系统日志写入 OK / ERROR。
+
+--------------------------------------------------
+步骤 5：消息回复测试 message/reply
+--------------------------------------------------
+
+卡片标题：
+
+5. 机器人回复测试
+
+说明：
+
+message/reply 只能回复机器人刚收到的用户消息。请先在飞书里给机器人发送“帮助”，系统收到事件后，会显示最近 message_id，然后可以测试回复。
+
+显示最近收到的消息：
+
+- message_id
+- chat_id
+- sender_id
+- 用户文本
+- 收到时间
+
+按钮：
+
+- 用最近 message_id 回复测试
+- 回复“帮助”说明
+- 回复“状态”结果
+
+新增接口：
+
+@eel.expose
+def py_reply_feishu_message_test(payload):
+    pass
+
+payload 示例：
+
+{
+  "message_id": "om_xxx",
+  "msg_type": "text",
+  "content": "【智贸千川控制台｜回复测试】message/reply 成功"
+}
+
+规则：
+
+1. 如果没有 message_id，返回 MESSAGE_ID_REQUIRED。
+2. message/reply 只用于回复收到的消息事件。
+3. 日报、预警、素材通知不要使用 message/reply 主动发送。
+4. 回复结果写入 data/feishu_message_log.json。
+
+失败返回：
+
+{
+  "ok": false,
+  "error": "MESSAGE_ID_REQUIRED",
+  "message": "回复消息接口需要 message_id，只能用于回复收到的飞书消息事件"
+}
+
+--------------------------------------------------
+步骤 6：小白连通测试
+--------------------------------------------------
+
+卡片标题：
+
+6. 一键连通测试
+
+按钮：
+
+- 检查应用信息
+- 启动长连接
+- 测试主动发送
+- 等待用户发送“帮助”
+- 测试机器人回复
+- 生成配置诊断报告
+
+前端显示步骤结果：
+
+1. App ID 是否填写
+2. App Secret 是否填写
+3. 长连接是否启动
+4. 是否收到 im.message.receive_v1 事件
+5. 是否拿到 message_id
+6. message/reply 是否成功
+7. message/create 是否成功
+8. 默认日报目标是否配置
+9. 默认预警目标是否配置
+10. 默认素材通知目标是否配置
+
+新增接口：
+
+@eel.expose
+def py_run_feishu_connection_check():
+    pass
+
+返回：
+
+{
+  "ok": true,
+  "data": {
+    "app_info": "success",
+    "event_client": "connected",
+    "last_event": "received",
+    "last_message_id": "om_xxx",
+    "reply_capability": "success",
+    "create_capability": "success",
+    "warnings": []
+  }
+}
+
+==================================================
+三、后端模块设计
+==================================================
+
+新增或完善文件：
+
+app/feishu_config_service.py
+app/feishu_message_service.py
+app/feishu_event_service.py
+app/feishu_event_handlers.py
+app/feishu_id_helper.py
+
+--------------------------------------------------
+1. feishu_config_service.py
+--------------------------------------------------
+
+职责：
+
+1. 读取 data/feishu_config.json。
+2. 保存 data/feishu_config.json。
+3. 校验必填项。
+4. 敏感信息脱敏。
+5. 给前端返回脱敏配置。
+
+必须脱敏：
+
+- app_secret
+- encrypt_key
+- verification_token
+- webhook_url，如果仍保留 webhook
+
+--------------------------------------------------
+2. feishu_message_service.py
+--------------------------------------------------
+
+职责：
+
+实现 message/create 和 message/reply。
+
+类：
+
+class FeishuMessageService:
+    def send_message(self, receive_id_type, receive_id, msg_type, content):
+        """
+        使用 message/create 主动发送新消息。
+        适用于日报、预警、素材通知、系统通知。
+        """
+        pass
+
+    def send_text_to_chat(self, chat_id, text):
+        pass
+
+    def send_text_to_user(self, open_id, text):
+        pass
+
+    def send_text_to_email(self, email, text):
+        pass
+
+    def reply_message(self, message_id, msg_type, content):
+        """
+        使用 message/reply 回复收到的消息。
+        必须有 message_id。
+        """
+        pass
+
+    def send_report_message(self, target_ids, report_text):
+        pass
+
+    def send_alert_message(self, target_ids, alert_text):
+        pass
+
+    def send_material_notice(self, target_ids, notice_text):
+        pass
+
+    def send_system_notice(self, target_ids, notice_text):
+        pass
+
+注意：
+
+1. send_message 走 message/create。
+2. reply_message 走 message/reply。
+3. content 必须按飞书接口要求序列化。
+4. 至少支持 text 类型。
+5. 后续可以预留 interactive 卡片消息。
+6. 所有发送结果写入 data/feishu_message_log.json。
+
+消息日志结构：
+
+{
+  "id": "",
+  "mode": "create/reply/webhook",
+  "receive_id_type": "",
+  "receive_id": "",
+  "message_id": "",
+  "msg_type": "text",
+  "content_preview": "",
+  "status": "success/failed",
+  "response": {},
+  "created_at": "",
+  "error": ""
+}
+
+--------------------------------------------------
+3. feishu_event_service.py
+--------------------------------------------------
+
+职责：
+
+1. 使用 app_id 和 app_secret 启动长连接。
+2. 注册 im.message.receive_v1 事件 Handler。
+3. 支持启动、停止、状态查询。
+4. 支持自动重连。
+5. 收到事件后交给 feishu_event_handlers.py。
+6. 写入 data/feishu_event_runs.json。
+
+类：
+
+class FeishuEventService:
+    def start(self):
+        pass
+
+    def stop(self):
+        pass
+
+    def status(self):
+        pass
+
+    def register_handlers(self):
+        pass
+
+    def record_event(self, event_data):
+        pass
+
+注意：
+
+1. 长连接不能阻塞 Eel 主线程。
+2. 建议使用 threading 后台线程。
+3. 启动失败要显示明确错误。
+4. 如果 app_id/app_secret 缺失，不允许启动。
+
+--------------------------------------------------
+4. feishu_event_handlers.py
+--------------------------------------------------
+
+职责：
+
+解析用户消息，并执行对应本地命令，然后调用 message/reply 回复。
+
+必须实现：
+
+def handle_message_receive(event):
+    pass
+
+要从事件中提取：
+
+- event_id
+- message_id
+- chat_id
+- sender_id
+- message_type
+- text
+
+支持指令：
+
+- 状态
+- 日报
+- 预警
+- 素材状态
+- 启动调度
+- 停止调度
+- 帮助
+
+指令逻辑：
+
+1. 用户发“状态”
+
+回复：
+
+【智贸千川控制台｜状态】
+调度器：运行中/已停止
+飞书长连接：已连接/异常
+千川账号：x 个
+今日日报：已发送/未发送
+今日预警：x 条
+最近任务：xxx
+
+2. 用户发“日报”
+
+动作：
+
+立即执行日报生成和发送逻辑。
+然后用 message/reply 回复执行结果。
+
+回复示例：
+
+【智贸千川控制台｜日报】
+日报执行完成
+成功账号：3
+失败账号：0
+已主动发送到默认日报目标
+
+3. 用户发“预警”
+
+动作：
+
+立即执行预警检测。
+然后 reply 回复命中结果。
+
+4. 用户发“素材状态”
+
+回复最近素材上传、不过审、清理记录。
+
+5. 用户发“启动调度”
+
+启动调度器。
+用 reply 回复结果。
+
+6. 用户发“停止调度”
+
+停止调度器。
+用 reply 回复结果。
+
+7. 用户发“帮助”
+
+回复：
+
+【智贸千川控制台｜帮助】
+可用指令：
+状态
+日报
+预警
+素材状态
+启动调度
+停止调度
+帮助
+
+要求：
+
+1. 所有指令执行完都用 message/reply 回复。
+2. 所有事件写入 data/feishu_event_runs.json。
+3. 所有回复写入 data/feishu_message_log.json。
+4. 未识别指令回复帮助说明。
+
+事件记录结构：
+
+{
+  "event_id": "",
+  "message_id": "",
+  "chat_id": "",
+  "sender_id": "",
+  "message_type": "",
+  "text": "",
+  "handler_action": "",
+  "reply_sent": true,
+  "reply_message": "",
+  "created_at": "",
+  "error": ""
+}
+
+--------------------------------------------------
+5. feishu_id_helper.py
+--------------------------------------------------
+
+职责：
+
+帮助小白用户获取 chat_id、open_id 等 ID。
+
+功能：
+
+1. 从最近收到的事件里提取 chat_id。
+2. 从最近收到的事件里提取 sender open_id。
+3. 前端提供“一键保存为消息目标”。
+
+前端场景：
+
+用户把机器人拉进群，然后在群里发送：
+
+帮助
+
+系统收到事件后，在飞书配置页显示：
+
+检测到群聊 chat_id：oc_xxx
+检测到发送人 open_id：ou_xxx
+
+按钮：
+
+- 保存此群为“运营群”
+- 保存此用户为“管理员”
+- 保存此用户为“素材负责人”
+
+==================================================
+四、前端飞书配置页面细节
+==================================================
+
+页面要做成小白容易理解的配置向导，不要只放一堆输入框。
+
+页面结构：
+
+1. 页面头部卡片
+
+标题：
+
+飞书机器人配置
+
+副标题：
+
+配置机器人消息发送、长连接事件接收、消息回复和主动通知
+
+2. 配置进度条
+
+显示：
+
+应用信息 → 权限订阅 → 长连接 → 主动目标 → 回复测试 → 连通完成
+
+3. 六个步骤卡片
+
+每个卡片都有：
+
+- 说明
+- 配置项
+- 按钮
+- 当前状态
+- 常见错误提示
+
+4. 右侧系统日志同步显示飞书配置过程。
+
+5. 新增“复制给飞书后台的配置说明”按钮。
+
+点击后显示：
+
+请在飞书开放平台完成：
+1. 添加机器人能力。
+2. 权限管理中开通消息发送和消息接收相关权限。
+3. 事件订阅中选择“使用长连接接收事件”。
+4. 订阅事件：im.message.receive_v1。
+5. 保存并发布应用。
+6. 将机器人添加到测试群。
+7. 回到智贸千川控制台点击“启动长连接”。
+
+==================================================
+五、Eel 接口清单
+==================================================
+
+必须新增或完善：
+
+@eel.expose
+def py_get_feishu_config():
+    pass
+
+@eel.expose
+def py_save_feishu_config(config):
+    pass
+
+@eel.expose
+def py_get_feishu_config_masked():
+    pass
+
+@eel.expose
+def py_start_feishu_event_client():
+    pass
+
+@eel.expose
+def py_stop_feishu_event_client():
+    pass
+
+@eel.expose
+def py_get_feishu_event_status():
+    pass
+
+@eel.expose
+def py_get_feishu_event_runs(limit=100):
+    pass
+
+@eel.expose
+def py_clear_feishu_event_runs():
+    pass
+
+@eel.expose
+def py_send_feishu_message_test(payload):
+    pass
+
+@eel.expose
+def py_reply_feishu_message_test(payload):
+    pass
+
+@eel.expose
+def py_run_feishu_connection_check():
+    pass
+
+@eel.expose
+def py_get_recent_feishu_ids():
+    pass
+
+@eel.expose
+def py_save_recent_feishu_id_as_target(payload):
+    pass
+
+==================================================
+六、数据文件
+==================================================
+
+新增或完善：
+
+data/feishu_config.json
+data/feishu_event_runs.json
+data/feishu_message_log.json
+
+feishu_config.json 完整结构：
+
+{
+  "app": {
+    "app_id": "",
+    "app_secret": "",
+    "encrypt_key": "",
+    "verification_token": "",
+    "bot_name": "智贸千川控制台"
+  },
+  "setup_checklist": {
+    "bot_enabled": false,
+    "message_send_permission_enabled": false,
+    "message_receive_event_enabled": false,
+    "long_connection_selected": false,
+    "message_receive_event_subscribed": false,
+    "bot_added_to_group": false,
+    "app_info_saved": false
+  },
+  "event_receive": {
+    "enabled": true,
+    "mode": "long_connection",
+    "subscribed_events": ["im.message.receive_v1"],
+    "auto_reconnect": true
+  },
+  "message_targets": [],
+  "default_report_target_ids": [],
+  "default_alert_target_ids": [],
+  "default_material_target_ids": [],
+  "default_system_target_ids": []
+}
+
+==================================================
+七、README 必须写小白教程
+==================================================
+
+README 新增章节：
+
+飞书机器人配置教程
+
+内容：
+
+1. 打开飞书开放平台。
+2. 创建企业自建应用。
+3. 添加机器人能力。
+4. 复制 App ID 和 App Secret。
+5. 配置事件订阅方式：使用长连接接收事件。
+6. 订阅 im.message.receive_v1。
+7. 开通消息发送和接收相关权限。
+8. 发布应用。
+9. 把机器人拉入测试群。
+10. 在智贸千川控制台填写 App ID 和 App Secret。
+11. 启动长连接。
+12. 在飞书群里发送“帮助”。
+13. 如果控制台收到事件，就能自动获取 chat_id。
+14. 保存 chat_id 为主动消息目标。
+15. 点击测试主动发送。
+16. 点击测试回复消息。
+
+README 里要说明：
+
+- message/reply：回复用户刚发来的消息，需要 message_id。
+- message/create：主动发送新消息，需要 receive_id_type 和 receive_id。
+- 长连接：接收用户消息事件。
+- webhook：只能主动发消息，不能接收用户消息。
+
+==================================================
+八、验收标准
+==================================================
+
+完成后必须满足：
+
+1. 前端飞书配置页面是小白向导，不是一堆裸输入框。
+2. 可以保存 App ID、App Secret、Encrypt Key、Verification Token。
+3. 敏感信息全部脱敏显示。
+4. 可以启动飞书长连接。
+5. 长连接能接收 im.message.receive_v1。
+6. 用户在飞书发“帮助”，系统能收到事件。
+7. 系统能提取 message_id。
+8. 系统能调用 message/reply 回复“帮助”。
+9. 系统能从事件里提取 chat_id 和 open_id。
+10. 前端能一键保存 chat_id/open_id 为主动消息目标。
+11. 可以使用 message/create 主动发送测试消息。
+12. 日报主动发送走 message/create 或 webhook。
+13. 预警主动发送走 message/create 或 webhook。
+14. 素材通知主动发送走 message/create 或 webhook。
+15. 用户指令回复走 message/reply。
+16. 没有 message_id 时，reply 接口必须报 MESSAGE_ID_REQUIRED。
+17. 所有事件记录写入 feishu_event_runs.json。
+18. 所有发送记录写入 feishu_message_log.json。
+19. 右侧系统日志能看到飞书连接、事件、回复、主动发送结果。
+20. README 有小白配置教程。
+
+完成后请输出：
+
+1. 修改文件列表
+2. 新增文件列表
+3. 飞书配置页面使用说明
+4. message/reply 实现说明
+5. message/create 实现说明
+6. 长连接事件 Handler 实现说明
+7. 小白用户如何从 0 配置到机器人能回复“帮助”
+8. 日报/预警/素材通知分别走哪个发送方式

@@ -1,0 +1,134 @@
+[
+  {
+    "material_id": "mat_a3d65dec6b8a",
+    "file_path": "Z:\\剪辑文案内容\\W\\PC原\\PC伟1.mp4",
+    "file_name": "PC伟1.mp4",
+    "file_ext": ".mp4",
+    "file_size": 8404348,
+    "created_at": "2026-05-30 10:08:38",
+    "modified_at": "2026-05-30 10:01:29",
+    "parsed": {
+      "raw_name": "PC伟1",
+      "material_type": "",
+      "editor": "",
+      "operator": "",
+      "mix_id": "",
+      "r_index": "",
+      "date_code": "",
+      "tags": [],
+      "matched": false
+    },
+    "status": "new",
+    "used_records": []
+  },
+  {
+    "material_id": "mat_d07e7ac3574b",
+    "file_path": "Z:\\剪辑文案内容\\W\\PC原\\PC伟1原.mp4",
+    "file_name": "PC伟1原.mp4",
+    "file_ext": ".mp4",
+    "file_size": 5965837,
+    "created_at": "2026-05-30 10:08:38",
+    "modified_at": "2026-05-30 10:04:39",
+    "parsed": {
+      "raw_name": "PC伟1原",
+      "material_type": "",
+      "editor": "",
+      "operator": "",
+      "mix_id": "",
+      "r_index": "",
+      "date_code": "",
+      "tags": [],
+      "matched": false
+    },
+    "status": "new",
+    "used_records": []
+  },
+  {
+    "material_id": "mat_f1fea76f6d7a",
+    "file_path": "Z:\\剪辑文案内容\\W\\PC原\\PC伟1洗.mp4",
+    "file_name": "PC伟1洗.mp4",
+    "file_ext": ".mp4",
+    "file_size": 11350939,
+    "created_at": "2026-05-30 10:08:38",
+    "modified_at": "2026-05-30 10:02:08",
+    "parsed": {
+      "raw_name": "PC伟1洗",
+      "material_type": "",
+      "editor": "",
+      "operator": "",
+      "mix_id": "",
+      "r_index": "",
+      "date_code": "",
+      "tags": [],
+      "matched": false
+    },
+    "status": "new",
+    "used_records": []
+  },
+  {
+    "material_id": "mat_6f864e05e692",
+    "file_path": "Z:\\剪辑文案内容\\W\\PC原\\PC伟2.mp4",
+    "file_name": "PC伟2.mp4",
+    "file_ext": ".mp4",
+    "file_size": 10527340,
+    "created_at": "2026-05-30 10:08:38",
+    "modified_at": "2026-05-13 06:40:39",
+    "parsed": {
+      "raw_name": "PC伟2",
+      "material_type": "",
+      "editor": "",
+      "operator": "",
+      "mix_id": "",
+      "r_index": "",
+      "date_code": "",
+      "tags": [],
+      "matched": false
+    },
+    "status": "new",
+    "used_records": []
+  },
+  {
+    "material_id": "mat_555defc68412",
+    "file_path": "Z:\\剪辑文案内容\\W\\PC原\\PC伟3洗.mp4",
+    "file_name": "PC伟3洗.mp4",
+    "file_ext": ".mp4",
+    "file_size": 6993024,
+    "created_at": "2026-05-30 10:08:39",
+    "modified_at": "2026-05-30 10:02:45",
+    "parsed": {
+      "raw_name": "PC伟3洗",
+      "material_type": "",
+      "editor": "",
+      "operator": "",
+      "mix_id": "",
+      "r_index": "",
+      "date_code": "",
+      "tags": [],
+      "matched": false
+    },
+    "status": "new",
+    "used_records": []
+  },
+  {
+    "material_id": "mat_0fa55030cc23",
+    "file_path": "Z:\\剪辑文案内容\\W\\PC原\\PC伟4洗.mp4",
+    "file_name": "PC伟4洗.mp4",
+    "file_ext": ".mp4",
+    "file_size": 38222706,
+    "created_at": "2026-05-30 10:08:38",
+    "modified_at": "2026-05-30 10:03:41",
+    "parsed": {
+      "raw_name": "PC伟4洗",
+      "material_type": "",
+      "editor": "",
+      "operator": "",
+      "mix_id": "",
+      "r_index": "",
+      "date_code": "",
+      "tags": [],
+      "matched": false
+    },
+    "status": "new",
+    "used_records": []
+  }
+]

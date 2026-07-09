@@ -1,0 +1,108 @@
+{
+  "enabled": true,
+  "account_uuid": "acc_f40f59987718",
+  "plan_scope": {
+    "mode": "selected",
+    "plan_ids": [
+      "1865390798491673"
+    ]
+  },
+  "upload_scope": {
+    "mode": "selected",
+    "plan_ids": [
+      "1865390798491673"
+    ],
+    "product_link_keys": [
+      "1865390798491673::3798488595145294097",
+      "1865390798491673::3798487092091289830",
+      "1865390798491673::3798486832237379741",
+      "1865390798491673::3798488949631090730",
+      "1865390798491673::3798486600141373763"
+    ],
+    "product_ids": [
+      "3798488595145294097",
+      "3798487092091289830",
+      "3798486832237379741",
+      "3798488949631090730",
+      "3798486600141373763"
+    ]
+  },
+  "delivery_types": {
+    "live_plan": true,
+    "product_plan": true,
+    "single_product_plan": true,
+    "multi_product_plan": true
+  },
+  "material_folder": "",
+  "strategy": {
+    "mode": "date_sequential_all",
+    "old_material_ratio": 0.2,
+    "hot_material_ratio": 0.3,
+    "new_material_ratio": 0.5,
+    "batch_size": 20,
+    "add_interval_minutes": 30,
+    "review_check_interval_minutes": 10,
+    "min_editor_coverage": true,
+    "weekly_spend_weight_enabled": true,
+    "date_range": "today",
+    "date_start": "2026-07-10",
+    "date_end": "2026-07-10",
+    "date_order": "desc",
+    "material_date_mode": "platform_created_time",
+    "name_parse_filter_enabled": false
+  },
+  "automation": {
+    "mode": "interval_loop",
+    "scheduled_at": "",
+    "run_immediately_on_start": true,
+    "last_run_at": "",
+    "last_run_status": "",
+    "completed_at": ""
+  },
+  "replacement": {
+    "enabled": true,
+    "delete_old_failed_only": true,
+    "replace_new_failed_same_clip_same_date": true,
+    "notify_when_no_replacement": true
+  },
+  "link_tag_upload_enabled": false,
+  "cleanup": {
+    "cleanup_enabled": true,
+    "min_age_days": 7,
+    "continuous_low_spend_days": 3,
+    "low_spend_threshold": 10,
+    "cleanup_interval_hours": 24,
+    "delete_binding_only": true
+  },
+  "feishu_target_ids": [],
+  "last_add_at": "",
+  "last_review_check_at": "",
+  "last_cleanup_at": "",
+  "sync_approved_materials_to_selected_links": true,
+  "material_source": "qianchuan_video_library",
+  "material_tag": "",
+  "plan_id": "1865390798491673",
+  "plan_name": "2026-05-17_商品全域投放_07:45:44",
+  "auto_review_cleanup": {
+    "enabled": true,
+    "account_uuid": "acc_f40f59987718",
+    "plan_ids": [
+      "1865390798491673"
+    ],
+    "product_link_keys": [
+      "1865390798491673::3798488595145294097",
+      "1865390798491673::3798487092091289830",
+      "1865390798491673::3798486832237379741",
+      "1865390798491673::3798488949631090730",
+      "1865390798491673::3798486600141373763"
+    ],
+    "product_ids": [
+      "3798488595145294097",
+      "3798487092091289830",
+      "3798486832237379741",
+      "3798488949631090730",
+      "3798486600141373763"
+    ],
+    "review_check_interval_minutes": 10
+  }
+}

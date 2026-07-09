@@ -1,0 +1,5 @@
+{
+  "material_folder": "Z:/剪辑文案内容/W/PC原",
+  "name_parse_regex": "^(?P<material_type>[A-Za-z]{1,4})(?P<editor>[\\u4e00-\\u9fa5A-Za-z])(?P<operator>[\\u4e00-\\u9fa5A-Za-z])(?P<mix_id>[A-Za-z]+\\d+)(?P<r_index>R\\d+)(?P<date_code>d\\d{1,2}\\.\\d{1,2})",
+  "tag_rules": []
+}

@@ -1,0 +1,440 @@
+[
+  {
+    "id": "fmsg_675a9256fcec",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 07:04:23",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_bf978702bc10",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 07:02:27",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_440d3dc0e020",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 07:02:26",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_631e2e6d9135",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜千川日报】2026-07-05  账号：js_error（acc_93bc07830d49） - 失败：None None - 失败：SELECTOR_NOT_FOUND 未配置千川账户概览选择器，无法真实抓取账户数据 - 失败：SELECTOR_NOT_FOUND 未配置千川账户概览选择器，无法真实...",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:05:21",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_71f4bad03e91",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:04:17",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_77e32519cd0e",
+    "mode": "reply",
+    "usage": "",
+    "target_id": "",
+    "receive_id_type": "",
+    "receive_id": "",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜帮助】 可用指令：状态、日报、预警、素材状态、运行记录、启动调度、停止调度、帮助",
+    "status": "failed",
+    "response": {},
+    "created_at": "2026-07-05 03:03:01",
+    "error": "MESSAGE_ID_REQUIRED",
+    "message": "回复消息接口需要 message_id，只能用于回复收到的飞书消息事件"
+  },
+  {
+    "id": "fmsg_a6f1a192f7cd",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:58",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_7a506136393c",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:46",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_a9db1fe08bb1",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:33",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_9d700e0e9054",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:28",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_1768de7838f2",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:24",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_0da770a6d317",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:24",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_a3e8e39bff01",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:23",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_7a4ee47ad527",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:23",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_d170e3bce88a",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:22",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_0e3ba35bfa3d",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:22",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_8348eab18659",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:21",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_404876c4780e",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:21",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_2365aee23433",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:20",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_db95e296160a",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_1783191681400",
+    "receive_id_type": "chat_id",
+    "receive_id": "帮助****",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {
+      "code": 230001
+    },
+    "created_at": "2026-07-05 03:02:20",
+    "error": "FEISHU_MESSAGE_CREATE_FAILED",
+    "message": "Your request contains an invalid request parameter, ext=invalid receive_id"
+  },
+  {
+    "id": "fmsg_28f2a6cf86c0",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "target_eb2e471601",
+    "receive_id_type": "chat_id",
+    "receive_id": "",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜系统通知】 飞书主动消息发送测试 时间：2026-07-04 07:35:17 发送方式：message/create（webhook 目标除外）",
+    "status": "failed",
+    "response": {},
+    "created_at": "2026-07-04 07:35:17",
+    "error": "FEISHU_RECEIVE_ID_REQUIRED",
+    "message": "主动发送需要 receive_id_type 和 receive_id"
+  },
+  {
+    "id": "fmsg_6230923ab899",
+    "mode": "create",
+    "usage": "system",
+    "target_id": "",
+    "receive_id_type": "chat_id",
+    "receive_id": "",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜测试】message/create 主动发送成功",
+    "status": "failed",
+    "response": {},
+    "created_at": "2026-07-04 04:13:16",
+    "error": "FEISHU_RECEIVE_ID_REQUIRED",
+    "message": "主动发送需要 receive_id_type 和 receive_id"
+  },
+  {
+    "id": "fmsg_5974eb367180",
+    "mode": "reply",
+    "usage": "",
+    "target_id": "",
+    "receive_id_type": "",
+    "receive_id": "",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜帮助】 可用指令：状态、日报、预警、素材状态、运行记录、启动调度、停止调度、帮助",
+    "status": "failed",
+    "response": {},
+    "created_at": "2026-07-04 03:58:18",
+    "error": "MESSAGE_ID_REQUIRED",
+    "message": "回复消息接口需要 message_id，只能用于回复收到的飞书消息事件"
+  },
+  {
+    "id": "fmsg_81d11ba5a6aa",
+    "mode": "reply",
+    "usage": "",
+    "target_id": "",
+    "receive_id_type": "",
+    "receive_id": "",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜状态】 这是一条 message/reply 状态测试回复",
+    "status": "failed",
+    "response": {},
+    "created_at": "2026-07-04 03:58:10",
+    "error": "MESSAGE_ID_REQUIRED",
+    "message": "回复消息接口需要 message_id，只能用于回复收到的飞书消息事件"
+  },
+  {
+    "id": "fmsg_4c1c6bf6f94b",
+    "mode": "reply",
+    "usage": "",
+    "target_id": "",
+    "receive_id_type": "",
+    "receive_id": "",
+    "message_id": "",
+    "msg_type": "text",
+    "content_preview": "【智贸千川控制台｜回复测试】message/reply 成功",
+    "status": "failed",
+    "response": {},
+    "created_at": "2026-07-04 03:48:30",
+    "error": "MESSAGE_ID_REQUIRED",
+    "message": "回复消息接口需要 message_id，只能用于回复收到的飞书消息事件"
+  }
+]

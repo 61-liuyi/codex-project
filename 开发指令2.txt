@@ -1,0 +1,871 @@
+# 后续开发指令：智贸千川控制台
+
+你现在继续开发 `zhimao_qianchuan_console/` 这个全新项目。注意：旧系统目录完全不用，不复制旧代码，只开发新项目。
+
+本阶段要求按“可运行、可测试、可回退”的方式逐步推进。每完成一个阶段，都必须保证软件能正常启动，不能因为新增功能导致 Eel 前端打不开。
+
+---
+
+## 阶段 1：先检查项目骨架和启动稳定性
+
+请先检查当前新项目是否具备以下文件和目录：
+
+```text
+zhimao_qianchuan_console/
+├─ main.py
+├─ requirements.txt
+├─ run.bat
+├─ data/
+├─ logs/
+├─ app/
+└─ web/
+```
+
+要求完成：
+
+1. `run.bat` 可以双击启动。
+2. `main.py` 可以正常启动 Eel。
+3. 前端可以通过 `/eel.js` 调用 Python。
+4. 前端首页可以调用 `py_get_app_status()`。
+5. 日志可以写入 `logs/app.log`。
+6. 所有 Eel 接口返回统一格式：
+
+```json
+{
+  "ok": true,
+  "data": {},
+  "message": "",
+  "error": ""
+}
+```
+
+请不要进入千川真实自动化，先确保基础框架稳定。
+
+---
+
+## 阶段 2：完善本地 JSON 配置读写系统
+
+请开发 `app/config_store.py`，统一管理所有本地 JSON 文件。
+
+要求：
+
+1. 所有 JSON 文件放在 `data/`。
+2. 读不到文件时自动返回默认值。
+3. JSON 损坏时备份为 `.broken.json`，并返回默认值。
+4. 写入时必须先写 `.tmp`，再原子替换正式文件。
+5. 所有写入使用 UTF-8。
+6. 所有 JSON 保持缩进，方便人工查看。
+
+需要支持这些文件：
+
+```text
+data/accounts.json
+data/feishu_config.json
+data/report_config.json
+data/alert_config.json
+data/smart_material_config.json
+data/material_registry.json
+data/plan_link_tag_mapping.json
+data/report_runs.json
+data/alert_runs.json
+data/material_runs.json
+data/app_state.json
+```
+
+完成后在前端“系统设置”页面增加一个“配置文件状态”区域，显示各 JSON 文件是否存在、大小、最后修改时间。
+
+---
+
+## 阶段 3：开发账号管理和浏览器登录态
+
+请开发以下模块：
+
+```text
+app/account_service.py
+app/browser_service.py
+```
+
+目标：每个千川账号拥有独立浏览器 profile，用户可以手动登录千川，登录态保存在本地。
+
+账号结构：
+
+```json
+{
+  "uuid": "acc_xxx",
+  "name": "千川户名称",
+  "platform": "qianchuan",
+  "profile_dir": "data/browser_profiles/acc_xxx",
+  "login_url": "https://qianchuan.jinritemai.com/",
+  "status": "unknown",
+  "created_at": "",
+  "updated_at": "",
+  "last_login_check_at": ""
+}
+```
+
+前端“千川账号”页面需要支持：
+
+1. 添加账号。
+2. 删除账号。
+3. 打开登录浏览器。
+4. 检查登录状态。
+5. 修改账号名称。
+6. 展示账号列表。
+
+后端暴露接口：
+
+```python
+@eel.expose
+def py_get_accounts():
+    pass
+
+@eel.expose
+def py_add_account(account):
+    pass
+
+@eel.expose
+def py_delete_account(account_uuid):
+    pass
+
+@eel.expose
+def py_update_account(account_uuid, fields):
+    pass
+
+@eel.expose
+def py_open_login_browser(account_uuid):
+    pass
+
+@eel.expose
+def py_check_account_login(account_uuid):
+    pass
+```
+
+浏览器要求：
+
+1. 使用 Playwright。
+2. 每个账号使用独立 `launch_persistent_context`。
+3. profile 路径为：
+
+```text
+data/browser_profiles/{account_uuid}
+```
+
+4. 默认非无头模式。
+5. 登录状态检测失败时返回明确错误，不要假成功。
+6. 遇到验证码、风控、登录页，返回需要人工处理。
+
+---
+
+## 阶段 4：开发飞书配置和测试发送
+
+请开发：
+
+```text
+app/feishu_service.py
+web/js/feishu.js
+```
+
+前端新增“飞书配置”页面，支持：
+
+1. 添加 webhook。
+2. 删除 webhook。
+3. 修改名称。
+4. 启用/停用。
+5. 设置默认通知目标。
+6. 测试发送。
+
+配置结构：
+
+```json
+{
+  "targets": [
+    {
+      "id": "fs_xxx",
+      "name": "运营群",
+      "type": "webhook",
+      "webhook_url": "",
+      "enabled": true,
+      "created_at": "",
+      "updated_at": ""
+    }
+  ],
+  "default_target_ids": []
+}
+```
+
+后端接口：
+
+```python
+@eel.expose
+def py_get_feishu_config():
+    pass
+
+@eel.expose
+def py_save_feishu_config(config):
+    pass
+
+@eel.expose
+def py_test_feishu_target(target):
+    pass
+```
+
+要求：
+
+1. webhook_url 不能明文打印到日志。
+2. 日志中只显示脱敏地址。
+3. 测试发送成功/失败都要返回清晰结果。
+4. 前端测试按钮点击后，显示发送结果。
+
+---
+
+## 阶段 5：开发日报 MVP
+
+请开发：
+
+```text
+app/report_service.py
+app/qianchuan_client.py
+app/qianchuan_scraper.py
+web/js/reports.js
+```
+
+前端新增“每日汇报”页面，支持：
+
+1. 启用/停用日报。
+2. 设置日报时间。
+3. 选择千川账号。
+4. 选择飞书接收目标。
+5. 勾选日报模块。
+6. 勾选字段。
+7. 设置计划明细数量。
+8. 设置素材排行数量。
+9. 预览日报。
+10. 手动发送一次日报。
+
+日报配置：
+
+```json
+{
+  "enabled": true,
+  "report_time": "09:30",
+  "timezone": "Asia/Shanghai",
+  "account_uuids": [],
+  "feishu_target_ids": [],
+  "sections": {
+    "account_yesterday": true,
+    "account_7d": true,
+    "account_30d": true,
+    "plan_detail": true,
+    "material_top": true,
+    "warnings": true
+  },
+  "fields": {
+    "account": ["cost", "roi", "gmv", "orders", "clicks", "ctr", "cvr"],
+    "plan": ["plan_name", "delivery_mode", "cost", "roi", "gmv", "status"],
+    "material": ["material_name", "cost", "roi", "plan_name", "editor", "operator", "mix_id"]
+  },
+  "plan_detail_limit": 50,
+  "material_top_limit": 20,
+  "send_empty_report": false
+}
+```
+
+后端接口：
+
+```python
+@eel.expose
+def py_get_report_config():
+    pass
+
+@eel.expose
+def py_save_report_config(config):
+    pass
+
+@eel.expose
+def py_preview_report(payload=None):
+    pass
+
+@eel.expose
+def py_run_report_once(payload=None):
+    pass
+
+@eel.expose
+def py_get_report_runs(limit=50):
+    pass
+
+@eel.expose
+def py_clear_report_runs():
+    pass
+```
+
+注意：
+
+1. 当前千川真实数据接口没适配时，必须返回 `not_implemented`，不能伪造数据。
+2. 但日报 UI、配置保存、飞书发送流程必须先跑通。
+3. 可以先用 dry-run 生成结构化预览。
+4. 运行记录写入 `data/report_runs.json`。
+
+---
+
+## 阶段 6：开发监测预警规则引擎
+
+请开发：
+
+```text
+app/alert_rule_engine.py
+app/alert_service.py
+web/js/alerts.js
+```
+
+前端新增“监测预警”页面，支持：
+
+1. 启用/停用预警。
+2. 设置检测间隔。
+3. 选择账号。
+4. 选择飞书目标。
+5. 新增规则。
+6. 编辑规则。
+7. 删除规则。
+8. dry-run 测试规则。
+9. 查看预警记录。
+
+配置结构：
+
+```json
+{
+  "enabled": true,
+  "check_interval_minutes": 10,
+  "account_uuids": [],
+  "feishu_target_ids": [],
+  "rules": [
+    {
+      "id": "rule_low_roi",
+      "enabled": true,
+      "name": "ROI 异常偏低",
+      "scope": "plan",
+      "metric": "roi_today",
+      "operator": "<",
+      "threshold": 1.0,
+      "min_cost": 100,
+      "cooldown_minutes": 60,
+      "severity": "danger"
+    }
+  ]
+}
+```
+
+规则引擎支持：
+
+```text
+>, >=, <, <=, ==, !=, between, not_between
+```
+
+后端接口：
+
+```python
+@eel.expose
+def py_get_alert_config():
+    pass
+
+@eel.expose
+def py_save_alert_config(config):
+    pass
+
+@eel.expose
+def py_preview_alert_check(payload=None):
+    pass
+
+@eel.expose
+def py_run_alert_check_once(payload=None):
+    pass
+
+@eel.expose
+def py_get_alert_runs(limit=50):
+    pass
+
+@eel.expose
+def py_clear_alert_runs():
+    pass
+```
+
+要求：
+
+1. 支持冷却时间，避免重复刷屏。
+2. 预警飞书消息要包含账号、计划、指标、触发规则、建议操作。
+3. 运行记录写入 `data/alert_runs.json`。
+4. 数据源没适配时返回 `not_implemented`，但规则引擎本身要可测试。
+
+---
+
+## 阶段 7：开发素材库扫描和命名解析
+
+请开发：
+
+```text
+app/material_name_parser.py
+app/material_library.py
+web/js/materials.js
+```
+
+前端新增“素材库扫描”页面，支持：
+
+1. 选择本地素材文件夹。
+2. 扫描 mp4/mov/mkv/avi。
+3. 显示素材列表。
+4. 按剪辑筛选。
+5. 按运营筛选。
+6. 按混剪编号筛选。
+7. 按日期筛选。
+8. 按标签筛选。
+9. 测试素材名解析。
+10. 保存扫描结果。
+
+默认素材名示例：
+
+```text
+DD华苏HJ125R10d4.30
+```
+
+默认解析结果：
+
+```json
+{
+  "material_type": "DD",
+  "editor": "华",
+  "operator": "苏",
+  "mix_id": "HJ125",
+  "r_index": "R10",
+  "date_code": "d4.30"
+}
+```
+
+解析规则必须可配置：
+
+```json
+{
+  "name_parse_regex": "^(?P<material_type>[A-Za-z]{1,4})(?P<editor>[\\u4e00-\\u9fa5A-Za-z])(?P<operator>[\\u4e00-\\u9fa5A-Za-z])(?P<mix_id>[A-Za-z]+\\d+)(?P<r_index>R\\d+)(?P<date_code>d\\d{1,2}\\.\\d{1,2})",
+  "tag_rules": [
+    {
+      "name_contains": "瘦肚子",
+      "tag": "瘦肚子"
+    }
+  ]
+}
+```
+
+后端接口：
+
+```python
+@eel.expose
+def py_get_material_config():
+    pass
+
+@eel.expose
+def py_save_material_config(config):
+    pass
+
+@eel.expose
+def py_select_material_folder():
+    pass
+
+@eel.expose
+def py_scan_material_library(payload):
+    pass
+
+@eel.expose
+def py_get_material_registry():
+    pass
+
+@eel.expose
+def py_test_material_name_parse(file_name_or_path):
+    pass
+```
+
+扫描结果保存到：
+
+```text
+data/material_registry.json
+```
+
+---
+
+## 阶段 8：开发智能上素材 dry-run 选择器
+
+请开发：
+
+```text
+app/smart_material_selector.py
+app/smart_material_service.py
+web/js/smart_material.js
+```
+
+前端新增“智能上素材”页面，支持：
+
+1. 选择千川账号。
+2. 选择计划范围。
+3. 选择素材文件夹。
+4. 选择智能模式。
+5. 设置每次加入数量。
+6. 设置加入间隔。
+7. 设置不过审检测间隔。
+8. 设置是否启用标签链接上传。
+9. 设置低消耗清理规则。
+10. dry-run 预览本次会选择哪些素材。
+11. 保存任务配置。
+
+模式一：
+
+```text
+ratio_smart_mix
+```
+
+规则：
+
+* 20% 老素材
+* 30% 当下跑量素材
+* 50% 新素材
+* 每个剪辑尽量覆盖
+* 本周消耗高的素材类型提高权重
+
+模式二：
+
+```text
+date_sequential_all
+```
+
+规则：
+
+* 按日期逐步加入素材
+* 支持从旧到新、从新到旧
+* 每个剪辑尽量覆盖
+
+模式三：
+
+```text
+custom_strategy
+```
+
+先只保存，不执行。
+
+后端接口：
+
+```python
+@eel.expose
+def py_get_smart_material_config():
+    pass
+
+@eel.expose
+def py_save_smart_material_config(config):
+    pass
+
+@eel.expose
+def py_preview_smart_material_selection(payload):
+    pass
+
+@eel.expose
+def py_get_smart_material_runs(limit=50):
+    pass
+
+@eel.expose
+def py_clear_smart_material_runs():
+    pass
+```
+
+要求：
+
+1. 本阶段只做 dry-run 选择，不真实上传。
+2. dry-run 结果要展示：
+
+   * 素材文件名
+   * 剪辑
+   * 运营
+   * 混剪编号
+   * 日期
+   * 所属分类：老素材/跑量素材/新素材
+   * 被选中原因
+3. 不允许返回假上传成功。
+
+---
+
+## 阶段 9：开发计划商品链接标签映射
+
+请开发“标签链接素材上传”功能。
+
+前端支持：
+
+1. 获取计划商品链接。
+2. 展示一个计划下的所有商品链接。
+3. 每个商品链接可以选择多个标签。
+4. 保存映射。
+5. dry-run 选择素材时按标签过滤。
+
+映射结构：
+
+```json
+{
+  "account_uuid": "",
+  "plan_id": "",
+  "plan_name": "",
+  "enabled": true,
+  "links": [
+    {
+      "product_id": "",
+      "product_url": "",
+      "product_name": "",
+      "enabled": true,
+      "allowed_tags": ["瘦肚子", "塑形", "腰托"]
+    }
+  ]
+}
+```
+
+后端接口：
+
+```python
+@eel.expose
+def py_get_qianchuan_plans(account_uuid):
+    pass
+
+@eel.expose
+def py_get_plan_product_links(account_uuid, plan_id):
+    pass
+
+@eel.expose
+def py_save_plan_link_tag_mapping(mapping):
+    pass
+```
+
+注意：
+
+1. 千川页面没适配时，返回 `not_implemented`。
+2. 前端要允许用户手动录入计划 ID、计划名称、商品链接、标签。
+3. 这样即使自动抓取没做好，也可以先手工配置测试筛选逻辑。
+
+---
+
+## 阶段 10：开发调度器
+
+请开发：
+
+```text
+app/scheduler.py
+```
+
+调度器要求：
+
+1. 后台线程运行。
+2. 不阻塞 Eel UI。
+3. 每 30 秒循环一次。
+4. 支持启动、停止、状态查询。
+5. 到点执行日报。
+6. 到间隔执行预警。
+7. 到间隔执行智能上素材 dry-run。
+8. 到间隔执行不过审检查。
+9. 到间隔执行低消耗清理。
+
+后端接口：
+
+```python
+@eel.expose
+def py_get_scheduler_status():
+    pass
+
+@eel.expose
+def py_start_scheduler():
+    pass
+
+@eel.expose
+def py_stop_scheduler():
+    pass
+```
+
+前端首页显示：
+
+1. 调度器是否运行。
+2. 上次循环时间。
+3. 下次日报时间。
+4. 下次预警时间。
+5. 下次智能上素材时间。
+6. 最近调度日志。
+
+---
+
+## 阶段 11：真实千川自动化适配前置
+
+在真实上传前，先完善 `QianchuanClient` 的接口壳：
+
+```python
+class QianchuanClient:
+    async def check_login(self, account_uuid: str) -> dict:
+        pass
+
+    async def fetch_account_summary(self, account_uuid: str, date_range: str) -> dict:
+        pass
+
+    async def fetch_plan_list(self, account_uuid: str) -> list[dict]:
+        pass
+
+    async def fetch_plan_detail(self, account_uuid: str, plan_id: str) -> dict:
+        pass
+
+    async def fetch_plan_product_links(self, account_uuid: str, plan_id: str) -> list[dict]:
+        pass
+
+    async def fetch_material_rank(self, account_uuid: str, date_range: str) -> list[dict]:
+        pass
+
+    async def fetch_plan_materials(self, account_uuid: str, plan_id: str) -> list[dict]:
+        pass
+
+    async def upload_material_to_plan(self, account_uuid: str, plan_id: str, material: dict, product_link: dict | None, dry_run: bool = True) -> dict:
+        pass
+
+    async def remove_material_from_plan(self, account_uuid: str, plan_id: str, material_id: str, dry_run: bool = True) -> dict:
+        pass
+```
+
+每个方法没适配时统一返回：
+
+```json
+{
+  "ok": false,
+  "status": "not_implemented",
+  "message": "该千川页面自动化步骤尚未适配"
+}
+```
+
+不要写假成功。
+
+---
+
+## 阶段 12：真实上传前的安全确认
+
+在 `py_run_smart_material_once(payload)` 中加入安全逻辑：
+
+1. `dry_run=True` 时，只预览。
+2. `dry_run=False` 时，必须要求 payload 中包含：
+
+```json
+{
+  "confirm_real_action": true,
+  "confirm_text": "确认真实执行"
+}
+```
+
+3. 没有确认时拒绝执行。
+4. 真实执行前再次检查登录状态。
+5. 真实执行前保存一份 dry-run 结果。
+6. 执行失败要截图、记录日志、写运行记录。
+
+后端接口：
+
+```python
+@eel.expose
+def py_run_smart_material_once(payload):
+    pass
+```
+
+---
+
+## 阶段 13：不过审检测与重补
+
+请开发：
+
+```text
+app/review_checker.py
+```
+
+功能：
+
+1. 每 10 分钟检测计划素材状态。
+2. 老素材未过审，只移除计划绑定。
+3. 当天新加入素材未过审，按同剪辑、同日期找替补素材。
+4. 替补素材不能是已经加入过该计划/商品链接的素材。
+5. 如果同剪辑同日期没有可用素材，通过飞书通知。
+6. 所有动作必须写入运行记录。
+
+接口：
+
+```python
+@eel.expose
+def py_check_material_review_once(payload):
+    pass
+```
+
+默认 dry-run，不真实删除、不真实补。
+
+---
+
+## 阶段 14：低消耗素材清理
+
+请开发：
+
+```text
+app/cleanup_service.py
+```
+
+规则：
+
+计划里已经加入 7 天以上，并且连续 3 天消耗低于用户配置值的素材，进入清理候选。
+
+配置：
+
+```json
+{
+  "cleanup_enabled": true,
+  "min_age_days": 7,
+  "continuous_low_spend_days": 3,
+  "low_spend_threshold": 10,
+  "cleanup_interval_hours": 24,
+  "delete_binding_only": true
+}
+```
+
+接口：
+
+```python
+@eel.expose
+def py_run_material_cleanup_once(payload):
+    pass
+```
+
+要求：
+
+1. 默认 dry-run。
+2. 只删除计划里的素材绑定。
+3. 不删除本地文件。
+4. 不删除千川素材库原文件。
+5. 真实清理必须二次确认。
+
+---
+
+## 阶段 15：打包准备
+
+最后再做打包，不要太早打包。
+
+请新增：
+
+```text
+build.bat
+packaging/
+```
+
+准备 PyInstaller 打包方案。
+
+要求：
+
+1. 打包后能运行 Eel。
+2. web 目录被正确包含。
+3. data 目录首次运行自动创建。
+4. logs 目录首次运行自动创建。
+5. Playwright 浏览器依赖有明确说明。
+6. README 写清楚首次运行、登录账号、飞书配置、日报、预警、智能上素材的使用流程。
+
+输出最终说明：
+
+1. 项目目录结构。
+2. 启动方式。
+3. 已完成模块。
+4. 未完成/未适配模块。
+5. 真实千川自动化还需要人工确认的选择器清单。
+6. 打包方式。

@@ -1,0 +1,61 @@
+{
+  "login": {
+    "login_url": "https://qianchuan.jinritemai.com/",
+    "logged_in_markers": [],
+    "login_markers": [
+      "text=登录",
+      "text=扫码登录"
+    ],
+    "captcha_markers": [
+      "text=验证码",
+      "text=安全验证",
+      "text=风控"
+    ],
+    "account_name_selectors": []
+  },
+  "account": {
+    "account_name_selectors": [],
+    "account_id_selectors": [],
+    "aavid_selectors": [],
+    "shop_name_selectors": [],
+    "account_menu_selectors": []
+  },
+  "plans": {
+    "plan_list_url": "",
+    "plan_table": "",
+    "plan_row": "",
+    "plan_name": "",
+    "plan_id": "",
+    "plan_status": "",
+    "plan_cost": "",
+    "plan_roi": ""
+  },
+  "product_links": {
+    "product_link_panel": "",
+    "product_link_row": "",
+    "product_id": "",
+    "product_name": "",
+    "product_url": ""
+  },
+  "materials": {
+    "video_library_url": "",
+    "material_table": "",
+    "material_row": "",
+    "material_name": "",
+    "material_id": "data-id",
+    "review_status": "",
+    "video_library_button": "",
+    "video_library_panel": "",
+    "video_search_input": "",
+    "video_search_button": "",
+    "video_result_row": "",
+    "video_result_name": "",
+    "video_result_id": "",
+    "video_select_checkbox": "",
+    "add_selected_button": "",
+    "upload_button": "",
+    "file_input": "",
+    "confirm_button": "",
+    "success_marker": ""
+  }
+}

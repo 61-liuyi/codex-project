@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>智贸千川控制台</title>
+  <script type="text/javascript" src="/eel.js"></script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e8f8ee'/%3E%3Cpath d='M35 6 15 36h14l-1 22 21-32H35z' fill='%2316a34a'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="css/style.css?v=2026070907">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-brand sidebar-title">
+        <div class="sidebar-logo brand-mark">⚡</div>
+        <div>
+          <strong>智贸千川控制台</strong>
+          <span>本地投放控制台</span>
+        </div>
+      </div>
+      <nav class="sidebar-menu">
+        <button class="sidebar-item nav-item active" data-panel="dashboard">▣ 首页</button>
+        <button class="sidebar-item nav-item" data-panel="accounts">● 千川账号</button>
+        <button class="sidebar-item nav-item" data-panel="feishu">✦ 飞书配置</button>
+        <button class="sidebar-item nav-item" data-panel="reports">▤ 每日汇报</button>
+        <button class="sidebar-item nav-item" data-panel="alerts">▲ 监测预警</button>
+        <button class="sidebar-item nav-item" data-panel="materials">▧ 素材库扫描</button>
+        <button class="sidebar-item nav-item" data-panel="smart">◆ 智能上素材</button>
+        <button class="sidebar-item nav-item" data-panel="runs">≡ 运行记录</button>
+        <button class="sidebar-item nav-item" data-panel="acceptance">✓ 全链路验收</button>
+        <button class="sidebar-item nav-item" data-panel="settings">⚙ 系统设置</button>
+      </nav>
+      <button class="sidebar-collapse-btn" title="折叠侧栏">‹</button>
+      <div class="sidebar-footer">
+        <div class="status-danger-text">授权状态：未授权</div>
+        <div><span class="status-dot"></span> 配置入口</div>
+        <div>版本：V1.0.0</div>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="topbar-notice">
+          <strong>📣</strong>
+          <span>系统公告：欢迎使用智贸千川控制台 V1.0.0</span>
+        </div>
+        <div class="topbar-status">
+          <span class="status-pill status-success" id="scheduler-pill">当前状态：空闲</span>
+          <span class="status-pill status-muted" id="top-account-count">账号：0</span>
+          <span class="status-pill status-muted" id="current-time">--:--:--</span>
+        </div>
+        <div class="topbar-actions">
+          <button class="btn btn-ghost" id="browser-status-btn">🌐</button>
+          <button class="btn btn-ghost" id="theme-toggle-btn">◐</button>
+          <label class="topbar-switch"><input type="checkbox" id="silent-mode-toggle" checked><span></span>静默运行</label>
+          <button class="emergency-btn" id="emergency-stop-btn">✋ 紧急刹车</button>
+          <button class="btn btn-secondary" id="refresh-btn">刷新</button>
+        </div>
+      </header>
+      <div class="workspace">
+        <div class="main-panel">
+
+      <section class="page panel active" id="panel-dashboard">
+        <h1 class="page-title" id="page-title">智贸千川控制台 - 首页</h1>
+        <div class="metric-grid">
+          <div class="metric"><span>千川账号数量</span><strong id="metric-accounts">0</strong></div>
+          <div class="metric"><span>飞书目标数量</span><strong id="metric-feishu-targets">0</strong></div>
+          <div class="metric"><span>日报任务状态</span><strong id="metric-reports">未启用</strong></div>
+          <div class="metric"><span>预警任务状态</span><strong id="metric-alerts">未启用</strong></div>
+          <div class="metric"><span>智能上素材任务状态</span><strong id="metric-smart">未启用</strong></div>
+          <div class="metric"><span>今日飞书发送次数</span><strong id="metric-feishu">0</strong></div>
+        </div>
+        <div>
+          <div class="card">
+            <div class="card-title">最近运行日志</div>
+            <div class="card-body"><div class="log-panel" id="dashboard-logs"></div></div>
+          </div>
+          <div class="card">
+            <div class="card-title">调度器状态</div>
+            <div class="card-body">
+              <pre id="scheduler-status" class="log-panel"></pre>
+              <div class="actions">
+                <button class="btn btn-primary" id="start-scheduler-btn">启动调度器</button>
+                <button class="btn btn-danger" id="stop-scheduler-btn">停止调度器</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-accounts">
+        <div class="page-header-card">
+          <div class="page-icon">👥</div>
+          <div>
+            <h1 class="page-title">千川账号管理</h1>
+            <p class="page-subtitle">管理千川账号登录态、独立浏览器环境和千川账户基础信息</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" id="refresh-qianchuan-realtime-btn">刷新实时数据</button>
+            <button class="btn btn-primary" id="add-account-btn">+ 添加账号</button>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-card"><div class="stat-label">账号总数</div><div class="stat-number" id="account-stat-total">0</div></div>
+          <div class="stat-card"><div class="stat-label">已登录</div><div class="stat-number" id="account-stat-logged">0</div></div>
+          <div class="stat-card"><div class="stat-label">需要登录</div><div class="stat-number" id="account-stat-login">0</div></div>
+          <div class="stat-card"><div class="stat-label">人工验证</div><div class="stat-number" id="account-stat-verify">0</div></div>
+          <div class="stat-card"><div class="stat-label">页面适配</div><div class="stat-number" id="account-stat-adapter">0</div></div>
+        </div>
+        <div class="notice-card notice-warning" id="account-adapter-notice">
+          <div>
+            <strong>千川页面适配未完成</strong>
+            <p>当前无法真实抓取千川账号基础信息，因为还没有配置真实页面选择器，也没有从千川页面接口中识别到账户数据。请前往“系统设置 > 千川页面适配”配置登录标记、账号名称、账户 ID、计划列表、商品链接、素材状态等选择器，或先使用“页面探针”自动捕获接口数据。</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" onclick="showPanel('settings')">前往页面适配配置</button>
+            <button class="btn btn-secondary" onclick="showPanel('settings')">打开页面探针</button>
+            <button class="btn btn-primary" id="refetch-account-info-btn">重新抓取账号信息</button>
+          </div>
+        </div>
+        <div class="card table-card">
+          <div class="card-header"><div><div class="card-title">账号列表</div><div class="card-subtitle">登录、抓取、适配状态分开显示</div></div></div>
+          <div class="card-body table-wrap">
+            <table class="table">
+              <thead><tr><th>账号名称</th><th>账号 UUID</th><th>千川账户 ID / advertiser_id / aavid</th><th>账户数据</th><th>登录状态</th><th>适配状态</th><th>最后检测时间</th><th>操作</th></tr></thead>
+              <tbody id="accounts-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-feishu">
+        <h1 class="page-title">飞书配置</h1>
+        <div class="card">
+            <div class="card-title"><span>基础配置</span></div>
+            <div class="card-body">
+              <div class="grid two compact">
+                <div class="form-row"><label class="form-label">App ID</label><input class="form-control" id="feishu-app-id" placeholder="cli_xxx"></div>
+                <div class="form-row"><label class="form-label">App Secret</label><input class="form-control" id="feishu-app-secret" type="password" placeholder="用于长连接和 app token 发送"></div>
+                <div class="form-row"><label class="form-label">Encrypt Key</label><input class="form-control" id="feishu-encrypt-key" type="password"></div>
+                <div class="form-row"><label class="form-label">Verification Token</label><input class="form-control" id="feishu-verification-token" type="password"></div>
+              </div>
+            </div>
+          </div>
+        <div class="card">
+          <div class="card-title"><span>消息发送目标</span><button class="btn btn-primary" id="add-feishu-btn">添加目标</button></div>
+          <div class="card-body">
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>名称</th><th>类型</th><th>状态</th><th>Webhook 脱敏地址</th><th>默认</th><th>操作</th></tr></thead>
+                <tbody id="feishu-list"></tbody>
+              </table>
+            </div>
+            <div class="actions"><button class="btn btn-primary" id="save-feishu-btn">保存飞书配置</button></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">长连接事件接收</div>
+          <div class="card-body">
+            <label class="check"><input type="checkbox" id="feishu-event-enabled"> 启用长连接事件接收</label>
+            <div class="actions">
+              <button class="btn btn-danger" id="start-feishu-event-btn">启动长连接</button>
+              <button class="btn btn-secondary" id="stop-feishu-event-btn">停止长连接</button>
+              <button class="btn btn-secondary" id="refresh-feishu-event-btn">刷新最近事件</button>
+            </div>
+            <div class="notice notice-warning" id="feishu-id-helper">
+              启动长连接后，在飞书里给机器人发送“帮助”。系统收到消息后会自动提取会话和发送人，不需要手动填写 message_id、chat_id、open_id。
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="save-recent-chat-target-btn">一键保存群聊目标</button>
+              <button class="btn btn-secondary" id="save-recent-user-target-btn">一键保存私聊目标</button>
+              <button class="btn btn-secondary" id="check-feishu-connection-btn">检查飞书链路</button>
+            </div>
+            <pre id="feishu-recent-ids" class="log-panel compact-log"></pre>
+            <pre id="feishu-event-status" class="log-panel compact-log"></pre>
+            <div id="feishu-event-runs" class="run-list log-panel"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-reports">
+        <h1 class="page-title">每日汇报</h1>
+        <div class="grid two">
+          <div class="card">
+            <div class="card-title">每日汇报配置</div>
+            <div class="card-body">
+              <label class="check"><input type="checkbox" id="report-enabled"> 启用每日汇报</label>
+              <div class="form-row"><label class="form-label">汇报时间</label><input class="form-control" type="time" id="report-time" value="09:30"></div>
+              <div class="form-row"><label class="form-label">汇报账号</label><div id="report-account-options" class="option-list"></div></div>
+              <div class="form-row"><label class="form-label">飞书接收目标</label><div id="report-feishu-options" class="option-list"></div></div>
+              <div class="form-row"><label class="form-label">日报模块</label><div id="report-section-options" class="option-list"></div></div>
+              <div class="form-row"><label class="form-label">计划明细条数</label><input class="form-control" type="number" id="report-plan-limit" min="1" value="50"></div>
+              <div class="form-row"><label class="form-label">素材排行条数</label><input class="form-control" type="number" id="report-material-limit" min="1" value="20"></div>
+              <label class="check"><input type="checkbox" id="report-send-empty"> 允许发送空报告</label>
+              <div class="notice notice-warning">立即发送会向已选择的飞书目标发送消息。</div>
+              <div class="actions">
+                <button class="btn btn-primary" id="save-report-btn">保存配置</button>
+                <button class="btn btn-danger" id="run-report-btn">真实发送日报</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+          <div class="card-title">日报执行结果</div>
+            <div class="card-body"><pre id="report-preview" class="log-panel"></pre></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-alerts">
+        <h1 class="page-title">监测预警</h1>
+        <div class="card">
+          <div class="card-title">规则配置</div>
+          <div class="card-body">
+            <div class="grid two compact">
+              <label class="check"><input type="checkbox" id="alert-enabled"> 启用监测预警</label>
+              <div class="form-row"><label class="form-label">检测间隔（分钟）</label><input class="form-control" type="number" id="alert-interval" min="1" value="10"></div>
+            </div>
+            <div class="form-row"><label class="form-label">检测账号</label><div id="alert-account-options" class="option-list"></div></div>
+            <div class="form-row"><label class="form-label">飞书预警目标</label><div id="alert-feishu-options" class="option-list"></div></div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>规则名称</th><th>范围</th><th>指标</th><th>条件</th><th>阈值</th><th>冷却时间</th><th>严重程度</th><th>状态</th><th>操作</th></tr></thead>
+                <tbody id="alert-rules"></tbody>
+              </table>
+            </div>
+            <div class="actions">
+              <button class="btn btn-secondary" id="add-alert-rule-btn">新增规则</button>
+              <button class="btn btn-primary" id="save-alert-btn">保存配置</button>
+              <button class="btn btn-danger" id="run-alert-btn">真实发送预警</button>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">预警结果</div>
+          <div class="card-body"><pre id="alert-preview" class="log-panel"></pre></div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-materials">
+        <h1 class="page-title">素材库扫描</h1>
+        <div class="card">
+          <div class="card-title">扫描与筛选</div>
+          <div class="card-body">
+            <div class="inline-form">
+              <input class="form-control" id="material-folder" placeholder="选择本地素材文件夹">
+              <button class="btn btn-secondary" id="select-material-folder-btn">选择</button>
+              <button class="btn btn-primary" id="scan-material-btn">扫描</button>
+            </div>
+            <div class="form-row"><label class="form-label">命名解析正则</label><textarea class="form-control" id="material-regex" rows="3"></textarea></div>
+            <div class="actions">
+              <button class="btn btn-primary" id="save-material-config-btn">保存素材配置</button>
+              <button class="btn btn-warning" id="test-parse-btn">测试命名解析</button>
+            </div>
+            <pre id="parse-result" class="log-panel"></pre>
+            <div class="inline-form filter-bar">
+              <input class="form-control" id="material-filter-editor" placeholder="剪辑">
+              <input class="form-control" id="material-filter-operator" placeholder="运营">
+              <input class="form-control" id="material-filter-mix" placeholder="混剪编号">
+              <input class="form-control" id="material-filter-date" placeholder="日期 d4.30">
+              <input class="form-control" id="material-filter-tag" placeholder="标签">
+              <button class="btn btn-secondary" id="filter-material-btn">筛选</button>
+            </div>
+            <div class="table-wrap">
+              <table class="table">
+                <thead><tr><th>文件名</th><th>素材类型</th><th>剪辑</th><th>运营</th><th>混剪编号</th><th>裂变编号</th><th>日期</th><th>标签</th><th>状态</th></tr></thead>
+                <tbody id="material-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel smart-workbench-page" id="panel-smart" data-smart-workbench="1">
+        <div class="page-header-card smart-header-card">
+          <div class="page-icon">◆</div>
+          <div>
+            <h1 class="page-title">智能上素材执行台</h1>
+            <p class="page-subtitle">围绕计划和商品入口执行：选标签、选日期、选入口，确认后自动上素材并反馈结果</p>
+          </div>
+          <div class="actions">
+            <button class="btn btn-secondary" id="fetch-plans-btn">刷新数据</button>
+            <button class="btn btn-secondary hidden-control" id="build-smart-tasks-btn">生成任务</button>
+            <button class="btn btn-danger hidden-control" id="run-smart-header-btn">真实执行</button>
+          </div>
+        </div>
+        <div class="card smart-setup-card">
+          <div class="card-header"><div><div class="card-title">1. 执行条件</div><div class="card-subtitle">选择千川账号、素材来源和每个商品入口最多添加数量</div></div></div>
+          <div class="card-body">
+            <div class="grid three">
+              <div class="form-row"><label class="form-label">千川账号</label><select class="form-control" id="smart-account-select"></select></div>
+              <div class="form-row"><label class="form-label">素材来源</label><select class="form-control" id="smart-material-source"><option value="qianchuan_video_library">千川视频库素材</option><option value="local_registry">本地素材库登记</option><option value="mixed">千川视频库 + 本地登记</option></select></div>
+              <div class="form-row"><label class="form-label">每个任务最多素材数</label><input class="form-control" type="number" id="smart-batch-size" min="1" value="100"></div>
+            </div>
+            <div class="grid three smart-automation-grid">
+              <div class="form-row">
+                <label class="form-label">自动执行方式</label>
+                <select class="form-control" id="smart-automation-mode">
+                  <option value="manual_only">仅手动点击执行</option>
+                  <option value="interval_loop">7×24 智能循环</option>
+                  <option value="scheduled_once">定时执行一次</option>
+                </select>
+              </div>
+              <div class="form-row" id="smart-auto-interval-row">
+                <label class="form-label">循环间隔（分钟）</label>
+                <input class="form-control" type="number" id="smart-auto-interval" min="1" value="60">
+              </div>
+              <div class="form-row hidden-control" id="smart-scheduled-row">
+                <label class="form-label">定时执行时间</label>
+                <input class="form-control" type="datetime-local" id="smart-scheduled-at">
+              </div>
+              <label class="check" id="smart-run-now-row"><input type="checkbox" id="smart-run-immediately-on-start" checked> 启动循环后立即执行一次</label>
+              <div class="actions smart-automation-actions">
+                <button class="btn btn-primary" id="smart-start-automation-btn" type="button">保存并启动7×24</button>
+                <button class="btn btn-danger" id="smart-stop-automation-btn" type="button">停止自动执行</button>
+              </div>
+            </div>
+            <div class="grid three hidden-control">
+              <label class="check"><input type="checkbox" id="smart-enabled" checked> 启用智能上素材</label>
+              <label class="check"><input type="checkbox" id="smart-allow-duplicate"> 允许同素材重复添加到同计划/商品</label>
+              <label class="check"><input type="checkbox" id="smart-sync-approved-links" checked> 同步到选中的其他商品入口</label>
+              <label class="check hidden-control"><input type="checkbox" id="smart-link-tag"> 启用商品/标签匹配</label>
+            </div>
+            <div class="grid three hidden-control">
+              <div class="form-row"><label class="form-label">策略模式</label><select class="form-control" id="smart-mode"><option value="ratio_smart_mix">模式一：智能比例补量</option><option value="date_sequential_all">模式二：按日期覆盖剪辑</option><option value="matrix_manual">手动确认矩阵</option></select></div>
+              <div class="form-row"><label class="form-label">补量间隔（分钟）</label><input class="form-control" type="number" id="smart-add-interval" min="1" value="60"></div>
+              <div class="form-row"><label class="form-label">不过审检测间隔（分钟）</label><input class="form-control" type="number" id="smart-review-interval" min="1" value="10"></div>
+            </div>
+            <div class="grid three hidden-control">
+              <div class="form-row"><label class="form-label">老素材比例</label><input class="form-control" type="number" id="smart-old-ratio" min="0" max="100" value="20"></div>
+              <div class="form-row"><label class="form-label">跑量素材比例</label><input class="form-control" type="number" id="smart-hot-ratio" min="0" max="100" value="30"></div>
+              <div class="form-row"><label class="form-label">新素材比例</label><input class="form-control" type="number" id="smart-new-ratio" min="0" max="100" value="50"></div>
+            </div>
+            <div class="grid three hidden-control">
+              <div class="form-row">
+                <label class="form-label">日期素材范围</label>
+                <select class="form-control hidden-control" id="smart-date-range"><option value="today">今天</option><option value="yesterday">昨天</option><option value="last_3_days">最近3天</option><option value="last_7_days">最近7天</option><option value="last_15_days">最近15天</option><option value="last_30_days">最近30天</option><option value="last_week">上周</option><option value="this_month">本月</option><option value="custom">自定义</option></select>
+                <input type="hidden" id="smart-date-start">
+                <input type="hidden" id="smart-date-end">
+              </div>
+              <div class="form-row"><label class="form-label">加入顺序</label><select class="form-control" id="smart-date-order"><option value="desc">从新到旧</option><option value="asc">从旧到新</option></select></div>
+              <label class="check"><input type="checkbox" id="smart-weekly-weight" checked> 本周高消耗素材类型提高权重</label>
+            </div>
+            <div class="notice smart-mode-hint" id="smart-mode-hint">当前策略：模式一会按 20% 老素材、30% 跑量素材、50% 新素材生成任务。</div>
+            <input type="hidden" id="smart-account">
+            <input type="hidden" id="smart-plan-id">
+            <input type="hidden" id="smart-plan-name">
+          </div>
+        </div>
+
+        <div class="card smart-picker-card">
+          <div class="card-header">
+            <div><div class="card-title">2. 选择计划、商品入口和上传规则</div><div class="card-subtitle">这里决定真实执行对象；已删除、不可操作的商品入口不会参与上传和清理</div></div>
+            <div class="actions">
+              <select class="form-control smart-run-mode-select" id="smart-run-mode"><option value="ratio_smart_mix">模式一：智能比例补量</option><option value="date_sequential_all">模式二：按日期覆盖剪辑</option><option value="matrix_manual">手动确认矩阵</option></select>
+              <button class="btn btn-danger" id="run-smart-step2-btn">按选择模式执行</button>
+              <button class="btn btn-secondary" id="smart-select-all-plans-btn">全选计划</button>
+              <button class="btn btn-secondary hidden-control" id="fetch-product-links-btn">刷新选中计划入口</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="grid three smart-step2-filter-grid">
+              <div class="form-row">
+                <label class="form-label">上传素材标签</label>
+                <div class="smart-tag-select" id="smart-run-tag-select">
+                  <button class="form-control smart-tag-trigger" id="smart-run-tag-trigger" type="button"><span id="smart-run-tag-label">请选择标签</span><span>⌄</span></button>
+                  <div class="smart-tag-menu hidden-control" id="smart-run-tag-menu">
+                    <input class="form-control" id="smart-run-tag-search" placeholder="请搜索">
+                    <div class="smart-tag-options" id="smart-run-tag-options"><div class="empty-state">请先刷新平台标签</div></div>
+                  </div>
+                </div>
+                <input type="hidden" id="smart-run-tag">
+                <button class="btn btn-secondary btn-small smart-tag-refresh-btn" id="fetch-smart-tags-btn" type="button">刷新标签</button>
+              </div>
+              <div class="form-row">
+                <label class="form-label">上传素材日期</label>
+                <div class="smart-date-picker" id="smart-run-date-picker">
+                  <button class="form-control smart-date-trigger" id="smart-run-date-trigger" type="button"><span id="smart-run-date-label">今天</span><span>⌄</span></button>
+                  <select class="hidden-control" id="smart-run-date-range"><option value="today">今天</option><option value="yesterday">昨天</option><option value="last_3_days">最近3天</option><option value="last_7_days">最近7天</option><option value="last_15_days">最近15天</option><option value="last_30_days">最近30天</option><option value="last_week">上周</option><option value="this_month">本月</option><option value="custom">自定义</option></select>
+                  <input type="hidden" id="smart-run-date-start">
+                  <input type="hidden" id="smart-run-date-end">
+                  <div class="smart-date-popover hidden-control" id="smart-run-date-popover">
+                    <div class="smart-date-shortcuts" id="smart-run-date-shortcuts"></div>
+                    <div class="smart-date-main">
+                      <div class="smart-date-calendar-toolbar">
+                        <button class="btn btn-secondary btn-icon" id="smart-date-prev-year" type="button">«</button>
+                        <button class="btn btn-secondary btn-icon" id="smart-date-prev-month" type="button">‹</button>
+                        <button class="btn btn-secondary btn-icon" id="smart-date-next-month" type="button">›</button>
+                        <button class="btn btn-secondary btn-icon" id="smart-date-next-year" type="button">»</button>
+                      </div>
+                      <div class="smart-date-calendars" id="smart-run-date-calendars"></div>
+                      <div class="smart-date-footer">
+                        <span id="smart-run-date-custom-label">请选择日期范围</span>
+                        <button class="btn btn-primary btn-small" id="smart-run-date-apply" type="button">确定</button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="form-row">
+                <label class="form-label">素材加入顺序</label>
+                <select class="form-control" id="smart-run-date-order"><option value="desc">从新到旧</option><option value="asc">从旧到新</option></select>
+              </div>
+              <div class="form-row">
+                <label class="form-label">素材名称解析筛选</label>
+                <label class="check"><input type="checkbox" id="smart-name-parse-filter"> 开启后按命名解析的日期/剪辑筛选</label>
+              </div>
+              <div class="form-row">
+                <label class="form-label">不过审素材清理</label>
+                <label class="check"><input type="checkbox" id="smart-auto-review-cleanup"> 自动清理选中计划/入口里的不过审素材</label>
+                <button class="btn btn-secondary btn-small" id="save-smart-cleanup-switch-btn" type="button">保存清理开关</button>
+              </div>
+            </div>
+            <div class="smart-link-sync-panel" id="product-link-sync-panel">
+              <div class="smart-link-sync-head">
+                <div>
+                  <strong>商品入口素材同步</strong>
+                  <span id="product-link-sync-status">未开启</span>
+                </div>
+                <div class="actions">
+                  <input class="form-control smart-sync-interval" id="product-link-sync-interval" type="number" min="5" max="1440" value="60" title="同步间隔分钟">
+                  <button class="btn btn-secondary" id="product-link-sync-toggle-btn" type="button">开启同步</button>
+                  <button class="btn btn-secondary" id="preview-product-link-sync-btn" type="button">预览差集</button>
+                  <button class="btn btn-danger" id="run-product-link-sync-btn" type="button">立即同步</button>
+                </div>
+              </div>
+              <div class="notice notice-info" id="product-link-sync-summary">选择同一计划下至少 2 个商品入口后可同步过审素材。</div>
+              <div class="smart-link-sync-result" id="product-link-sync-result"></div>
+            </div>
+            <div class="smart-picker-layout">
+              <div class="smart-picker-pane">
+                <div class="smart-picker-toolbar">
+                  <input class="form-control" id="smart-plan-filter" placeholder="搜索计划名 / 计划 ID">
+                  <button class="btn btn-secondary" id="render-plan-filter-btn">筛选</button>
+                </div>
+                <div class="smart-picker-list smart-plan-list" id="smart-plan-body">
+                  <div class="empty-state">请选择账号，系统会自动加载计划</div>
+                </div>
+              </div>
+              <div class="smart-picker-pane">
+                <div class="smart-pane-title">
+                  <strong>商品入口</strong>
+                  <span>勾选要加素材的商品链接，支持同计划多个商品入口</span>
+                </div>
+                <div class="smart-picker-list smart-link-list" id="smart-product-link-body">
+                  <div class="empty-state">选择计划后自动显示商品入口</div>
+                </div>
+              </div>
+            </div>
+            <select class="form-control hidden-control" id="smart-product-link"><option value="">自动/默认商品链接</option></select>
+          </div>
+        </div>
+
+        <div class="card hidden-control">
+          <div class="card-header">
+            <div><div class="card-title">3. 选择千川视频库素材</div><div class="card-subtitle">默认轻量读取最近素材，搜索或点击刷新时再补充更多，避免一次性加载过多卡死</div></div>
+            <div class="actions">
+              <button class="btn btn-secondary" id="fetch-qcv-btn">刷新素材</button>
+              <button class="btn btn-secondary hidden-control" id="qcv-show-all-btn">显示全部</button>
+              <button class="btn btn-secondary" id="select-all-qcv-btn">全选当前素材</button>
+              <button class="btn btn-secondary" id="clear-qcv-selection-btn">清空选择</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="grid three">
+              <div class="form-row">
+                <label class="form-label">视频库关键词</label>
+                <div class="qcv-search-row">
+                  <input class="form-control" id="qcv-keyword" placeholder="按视频名 / 素材ID / 标签模糊搜索">
+                  <button class="btn btn-primary" id="qcv-search-btn" type="button">搜索素材</button>
+                </div>
+              </div>
+              <div class="form-row"><label class="form-label">抓取页数</label><input class="form-control" type="number" id="qcv-max-pages" min="1" max="10" value="3"></div>
+              <div class="form-row"><label class="form-label">每页条数</label><input class="form-control" type="number" id="qcv-page-size" min="10" max="50" value="50"></div>
+            </div>
+            <div class="qcv-filter-bar">
+              <select class="form-control" id="qcv-status-filter">
+                <option value="">全部状态</option>
+                <option value="正常">正常</option>
+                <option value="审核通过">审核通过</option>
+                <option value="可优化">可优化</option>
+                <option value="需关注">需关注</option>
+                <option value="审核不通过">审核不通过</option>
+              </select>
+              <select class="form-control" id="qcv-source-filter">
+                <option value="">全部来源</option>
+                <option value="本地上传">本地上传</option>
+                <option value="AI 修复素材">AI 修复素材</option>
+              </select>
+              <input class="form-control" id="qcv-tag-filter" placeholder="按标签模糊筛选">
+            </div>
+            <div class="notice">千川视频库共 <strong id="qcv-total-count">0</strong> 条，已从千川取回 <strong id="qcv-loaded-count">0</strong> 条，筛选后 <strong id="qcv-matched-count">0</strong> 条，当前显示 <strong id="qcv-rendered-count">0</strong> 条，已选择 <strong id="qcv-selected-count">0</strong> 条。上传只使用勾选素材。</div>
+            <div id="qcv-body" class="qcv-card-grid"><div class="empty-state">输入关键词后点击“搜索素材”，或点击“刷新素材”读取千川视频库。</div></div>
+          </div>
+        </div>
+
+        <div class="smart-result-layout">
+          <div class="card hidden-control">
+            <div class="card-title">4. 商品/标签匹配规则</div>
+            <div class="card-body">
+              <div class="form-row"><label class="form-label">素材标签</label><input class="form-control" id="smart-material-tag" placeholder="用于筛选本地登记或千川视频库素材"></div>
+              <div class="form-row"><label class="form-label">商品 ID</label><input class="form-control" id="mapping-product-id" placeholder="product_id"></div>
+              <div class="form-row"><label class="form-label">商品名称</label><input class="form-control" id="mapping-product-name" placeholder="商品名称"></div>
+              <div class="form-row"><label class="form-label">商品链接</label><input class="form-control" id="mapping-product-url" placeholder="https://"></div>
+              <div class="form-row"><label class="form-label">允许标签</label><input class="form-control" id="mapping-tags" placeholder="多个标签用逗号分隔"></div>
+              <button class="btn btn-secondary" id="save-mapping-btn">保存映射</button>
+              <pre id="mapping-result" class="log-panel compact-log"></pre>
+            </div>
+          </div>
+          <div class="card smart-result-card">
+            <div class="card-title">3. 上传记录</div>
+            <div class="card-body">
+              <div class="notice notice-info">点击第二步的“按选择模式执行”后，系统会自动保存配置、生成任务并真实添加；这里显示每次素材上传记录。</div>
+              <div id="smart-task-summary" class="notice">暂无上传结果。</div>
+              <div id="smart-task-body" class="smart-task-board smart-upload-record-list"><div class="empty-state">暂无上传记录。</div></div>
+              <pre id="smart-preview" class="log-panel hidden-control"></pre>
+              <div class="actions smart-result-actions hidden-control">
+                <button class="btn btn-primary" id="save-smart-btn">保存配置</button>
+                <button class="btn btn-secondary" id="smart-select-btn">生成待上传清单</button>
+                <button class="btn btn-danger hidden-control" id="run-smart-btn">真实上传素材</button>
+                <button class="btn btn-danger hidden-control" id="review-check-btn">真实不过审重补</button>
+                <button class="btn btn-danger hidden-control" id="cleanup-btn">低消耗清理</button>
+                <button class="btn btn-secondary hidden-control" id="smart-clear-log-btn">清空日志</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-acceptance">
+        <h1 class="page-title">全链路验收</h1>
+        <div class="card">
+          <div class="card-title">真实链路检测</div>
+          <div class="card-body">
+            <div class="actions">
+              <button class="btn btn-secondary acceptance-btn" data-action="self-check">系统自检</button>
+              <button class="btn btn-secondary acceptance-btn" data-action="feishu-status">检查飞书配置</button>
+              <button class="btn btn-danger acceptance-btn" data-action="start-feishu-event">启动飞书长连接</button>
+              <button class="btn btn-secondary acceptance-btn" data-action="test-feishu">测试飞书发送</button>
+              <button class="btn btn-secondary acceptance-btn" data-action="check-login">检查账号登录</button>
+              <button class="btn btn-secondary acceptance-btn" data-action="plans">拉取计划列表</button>
+              <button class="btn btn-secondary acceptance-btn" data-action="links">拉取商品链接</button>
+              <button class="btn btn-secondary acceptance-btn" data-action="scan-materials">扫描素材库</button>
+              <button class="btn btn-danger acceptance-btn" data-action="report">执行真实日报</button>
+              <button class="btn btn-danger acceptance-btn" data-action="alert">执行真实预警</button>
+              <button class="btn btn-danger acceptance-btn" data-action="smart">执行真实智能上素材</button>
+              <button class="btn btn-danger acceptance-btn" data-action="review">执行真实不过审检测</button>
+              <button class="btn btn-danger acceptance-btn" data-action="cleanup">执行真实低消耗清理</button>
+              <button class="btn btn-danger acceptance-btn" data-action="full-chain">真实执行全链路</button>
+              <button class="btn btn-primary acceptance-btn" data-action="diagnostic">导出诊断报告</button>
+            </div>
+            <pre id="acceptance-result" class="log-panel"></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-runs">
+        <h1 class="page-title">运行记录</h1>
+        <div class="card">
+          <div class="card-title">记录筛选</div>
+          <div class="card-body">
+            <div class="tabbar">
+              <button class="btn btn-secondary run-tab active" data-run-filter="all">全部</button>
+              <button class="btn btn-secondary run-tab" data-run-filter="report">日报</button>
+              <button class="btn btn-secondary run-tab" data-run-filter="alert">预警</button>
+              <button class="btn btn-secondary run-tab" data-run-filter="smart_material">智能上素材</button>
+              <button class="btn btn-secondary run-tab" data-run-filter="review_check">不过审重补</button>
+              <button class="btn btn-secondary run-tab" data-run-filter="cleanup">低消耗清理</button>
+            </div>
+            <div class="actions">
+              <button class="btn btn-danger small" id="clear-report-runs-btn">清空日报</button>
+              <button class="btn btn-danger small" id="clear-alert-runs-btn">清空预警</button>
+              <button class="btn btn-danger small" id="clear-material-runs-btn">清空素材</button>
+            </div>
+            <div id="all-runs" class="run-list log-panel"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page panel" id="panel-settings">
+        <h1 class="page-title">系统设置</h1>
+        <div class="grid two">
+          <div class="card">
+            <div class="card-title">本地目录</div>
+            <div class="card-body">
+              <p>数据目录：<code>data/</code></p>
+              <p>日志目录：<code>logs/</code></p>
+              <p>浏览器配置：<code>data/browser_profiles/</code></p>
+              <div class="actions">
+                <button class="btn btn-secondary" id="open-data-dir-btn">打开 data 目录</button>
+                <button class="btn btn-secondary" id="reload-all-btn">重新加载全部数据</button>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">调度器状态</div>
+            <div class="card-body"><pre id="settings-scheduler-status" class="log-panel compact-log"></pre></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">千川页面适配 / 选择器配置</div>
+          <div class="card-body">
+            <textarea class="form-control" id="qianchuan-selectors" rows="10"></textarea>
+            <div class="actions">
+              <button class="btn btn-primary" id="save-selectors-btn">保存选择器配置</button>
+              <button class="btn btn-secondary" id="test-account-selector-btn">测试账号名称</button>
+              <button class="btn btn-secondary" id="test-plan-selector-btn">测试计划列表</button>
+              <button class="btn btn-secondary" id="test-upload-selector-btn">测试素材上传按钮</button>
+            </div>
+            <pre id="selector-test-result" class="log-panel compact-log"></pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">页面探针</div>
+          <div class="card-body">
+            <div class="inline-form">
+              <select class="form-control" id="probe-account"></select>
+              <input class="form-control" id="probe-seconds" type="number" min="5" max="60" value="30">
+              <button class="btn btn-primary" id="start-probe-btn">开始捕获页面 API</button>
+              <button class="btn btn-secondary" id="load-probe-result-btn">读取探针结果</button>
+            </div>
+            <textarea class="form-control" id="qianchuan-api-rules" rows="8"></textarea>
+            <div class="actions"><button class="btn btn-primary" id="save-api-rules-btn">保存候选接口规则</button></div>
+            <pre id="probe-result" class="log-panel"></pre>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-title">配置文件状态</div>
+          <div class="card-body table-wrap">
+            <table class="table">
+              <thead><tr><th>文件</th><th>存在</th><th>大小</th><th>最后修改</th></tr></thead>
+              <tbody id="config-status-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+        </div>
+        <aside class="right-log-panel">
+          <div class="log-header">
+            <strong>系统日志</strong>
+            <div class="actions">
+              <button class="btn btn-ghost btn-small" id="export-logs-btn">导出日志</button>
+              <button class="btn btn-ghost btn-small" id="clear-logs-btn">更多</button>
+            </div>
+          </div>
+          <div class="log-list" id="system-log-list"></div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="js/api.js"></script>
+    <script src="js/app.js?v=2026071001"></script>
+  <script src="js/accounts.js?v=2026070608"></script>
+  <script src="js/feishu.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/materials.js"></script>
+  <script src="js/smart_material.js?v=2026070901"></script>
+  <script src="js/logs.js"></script>
+</body>
+</html>
